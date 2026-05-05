@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Klantreis Playbook — Website Factory</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --panel: #12151c;
+    --panel-2: #181c25;
+    --border: #232836;
+    --text: #e7eaf2;
+    --muted: #9aa3b6;
+    --accent: #7c9cff;
+    --acquisition: #4a86ff;
+    --conversion: #22c55e;
+    --delivery: #f59e0b;
+    --service: #a78bfa;
+    --renewal: #f43f5e;
+    --blocker: #ef4444;
+    --soft: #f59e0b;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .container { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
+  header {
+    padding: 36px 0 22px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #161a24 0%, #0b0d12 100%);
+  }
+  header .top {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 24px;
+    flex-wrap: wrap;
+  }
+  header h1 {
+    margin: 0 0 6px;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  header p.sub {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .lang-toggle {
+    display: inline-flex;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    font-size: 13px;
+  }
+  .lang-toggle button {
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    padding: 8px 14px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .lang-toggle button.active {
+    background: var(--accent);
+    color: #0b0d12;
+  }
+  .legend {
+    display: flex; gap: 22px; margin-top: 18px; flex-wrap: wrap; font-size: 13px;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+  .legend .dot { width: 11px; height: 11px; border-radius: 50%; }
+
+  section { padding: 28px 0; border-bottom: 1px solid var(--border); }
+  section:last-of-type { border-bottom: none; }
+  h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+  }
+  h2 .num {
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2px 10px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-right: 10px;
+    vertical-align: 2px;
+  }
+  h3 { margin: 24px 0 8px; font-size: 16px; font-weight: 600; }
+  .lede { color: var(--muted); font-size: 14px; margin-top: 0; }
+
+  p { margin: 12px 0; }
+  p.prose { font-size: 15.5px; }
+
+  .stage-block {
+    border-left: 4px solid var(--border);
+    padding: 18px 22px;
+    margin: 18px 0;
+    background: var(--panel);
+    border-radius: 10px;
+  }
+  .stage-block.acquisition { border-left-color: var(--acquisition); }
+  .stage-block.conversion { border-left-color: var(--conversion); }
+  .stage-block.delivery { border-left-color: var(--delivery); }
+  .stage-block.service { border-left-color: var(--service); }
+  .stage-block.renewal { border-left-color: var(--renewal); }
+
+  .meta {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 6px 14px;
+    margin: 14px 0;
+    font-size: 14px;
+    background: var(--panel-2);
+    border-radius: 8px;
+    padding: 14px 16px;
+  }
+  .meta .k {
+    color: var(--muted);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding-top: 2px;
+  }
+  .fail {
+    margin-top: 12px;
+    background: rgba(239, 68, 68, 0.06);
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+  .fail strong { color: #fca5a5; }
+
+  table {
+    width: 100%; border-collapse: collapse;
+    background: var(--panel); border-radius: 10px; overflow: hidden;
+    margin: 14px 0; font-size: 13.5px;
+  }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--panel-2); color: var(--muted); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+  tr:last-child td { border-bottom: none; }
+  td code { background: var(--panel-2); padding: 1px 6px; border-radius: 4px; font-size: 12.5px; }
+
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 500; }
+  .pill.blocker { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+  .pill.soft { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+
+  .mermaid-wrap {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 18px 0;
+    overflow: auto;
+  }
+
+  .callout {
+    border-left: 3px solid var(--accent);
+    padding: 12px 18px;
+    background: rgba(124, 156, 255, 0.06);
+    border-radius: 0 8px 8px 0;
+    margin: 18px 0;
+    font-size: 14.5px;
+  }
+  .callout strong { color: var(--accent); }
+
+  ul.tight { margin: 8px 0 12px; padding-left: 22px; }
+  ul.tight li { margin: 4px 0; }
+
+  /* language visibility */
+  [lang-mode="nl"] .en { display: none; }
+  [lang-mode="en"] .nl { display: none; }
+
+  footer {
+    padding: 24px 0;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+    background: var(--panel);
+  }
+  footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+  @media print {
+    body { background: white; color: black; }
+    section, .stage-block, .meta, .fail, table, .mermaid-wrap, footer, header { background: white !important; color: black !important; border-color: #ccc !important; }
+    .lang-toggle { display: none; }
+    .stage-block { break-inside: avoid; }
+  }
+</style>
+</head>
+<body lang-mode="nl">
+
+<header>
+  <div class="container">
+    <div class="top">
+      <div>
+        <h1>
+          <span class="nl">Klantreis Playbook — Website Factory</span>
+          <span class="en">Customer Journey Playbook — Website Factory</span>
+        </h1>
+        <p class="sub">
+          <span class="nl">Acht fases · vijf acquisitiekanalen · één eindige-toestandsmachine. Partner-walkthrough · 5 mei 2026</span>
+          <span class="en">Eight stages · five acquisition channels · one finite-state machine. Partner walkthrough · 2026-05-05</span>
+        </p>
+        <p style="margin-top:10px;font-size:13px;">
+          <a href="index.html" style="color:var(--accent);text-decoration:none;border-bottom:1px dashed var(--accent);padding-bottom:1px;">
+            <span class="nl">→ Eenvoudige versie (7 min lezen, voor partners zonder technische achtergrond)</span>
+            <span class="en">→ Simple version (7-min read, for partners without technical background)</span>
+          </a>
+        </p>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button id="btn-nl" class="active" onclick="setLang('nl')">Nederlands</button>
+        <button id="btn-en" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+    <div class="legend">
+      <span><span class="dot" style="background:var(--acquisition)"></span><span class="nl">Acquisitie</span><span class="en">Acquisition</span></span>
+      <span><span class="dot" style="background:var(--conversion)"></span><span class="nl">Conversie (Outreach · Demo · Close)</span><span class="en">Conversion (Outreach · Demo · Close)</span></span>
+      <span><span class="dot" style="background:var(--delivery)"></span><span class="nl">Levering (Onboarding · Akkoord & live-gang)</span><span class="en">Delivery (Onboarding · Approval & Go-live)</span></span>
+      <span><span class="dot" style="background:var(--service)"></span><span class="nl">Service & Klantbeheer</span><span class="en">Service & Client Care</span></span>
+      <span><span class="dot" style="background:var(--renewal)"></span><span class="nl">Verlenging · Opzegging</span><span class="en">Renewal · Churn</span></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============================== INTRO ============================== -->
+<section><div class="container">
+  <h2><span class="nl">Waarom dit document bestaat</span><span class="en">Why this document exists</span></h2>
+
+  <div class="nl">
+    <p class="prose">We hebben de afgelopen maanden veel losse onderdelen gebouwd — een KvK-pijplijn, een demo-tokensysteem, een drie-tier prijsmodel, AI-agents die content schrijven, een Cloudflare-deployment-pad. Wat ontbrak was één samenhangend verhaal waarin alles aan elkaar verbonden is: van het moment dat een nieuwe vakman zich inschrijft bij de KvK, tot het moment waarop hij een jaar later besluit om bij ons te blijven. Dit document is dat verhaal.</p>
+
+    <p class="prose">De pijplijn is bewust ontworpen als <strong>één eindige-toestandsmachine met acht fases</strong>. Iedere fase heeft precies één voorwaartse poort (een duidelijk exit-criterium dat moet worden gehaald) en één gedefinieerd foutpad (wat we doen als die poort niet wordt bereikt). Dat betekent dat we op elk moment, voor elke lead of klant, in vijf seconden kunnen antwoorden: <em>waar staat hij, wat blokkeert hem, wie is verantwoordelijk voor de volgende stap?</em></p>
+
+    <p class="prose">Het belangrijkste ontwerpprincipe is <strong>voorwaartse druk zonder dat we duwen</strong>. Op kritieke momenten — zoals wanneer een klant na betaling stilvalt bij de design-goedkeuring — heeft het systeem een ingebouwde deadline-mechanisme dat de pijplijn vooruithelpt zonder dat een partner steeds telefonisch achter mensen aan moet. Dat is niet alleen efficiënter, het is ook eerlijker: de klant weet vanaf dag één wat er gebeurt en wanneer.</p>
+
+    <p class="prose">Lees dit document één keer in zijn geheel — ongeveer 25 minuten — en sla het daarna op als referentie. Wanneer je een fase voor het eerst uitvoert, lees je hoofdstuk van die fase opnieuw. Als de werkelijkheid afwijkt van wat hier beschreven staat, is dat een signaal: óf de werkelijkheid heeft iets te leren ons, óf het playbook moet worden bijgewerkt. We bespreken dit elke maandelijkse partnerbijeenkomst.</p>
+  </div>
+
+  <div class="en">
+    <p class="prose">We've built a lot of pieces over the past months — a KvK pipeline, a demo token system, a three-tier pricing model, AI agents that write content, a Cloudflare deployment path. What was missing was a single coherent story where it all connects: from the moment a new tradesperson registers with the Chamber of Commerce, to the moment a year later when they decide whether to stay with us. This document is that story.</p>
+
+    <p class="prose">The pipeline is intentionally designed as <strong>one finite-state machine with eight stages</strong>. Each stage has exactly one forward gate (a clear exit criterion that must be reached) and one defined fail-path (what happens if that gate isn't reached). That means at any moment, for any lead or client, we can answer in five seconds: <em>where are they, what's blocking them, who owns the next step?</em></p>
+
+    <p class="prose">The most important design principle is <strong>forward pressure without pushing</strong>. At critical moments — such as when a client goes silent after payment during design approval — the system has a built-in deadline mechanic that moves the pipeline forward without a partner constantly chasing people by phone. That's not just more efficient, it's fairer: the client knows from day one what happens and when.</p>
+
+    <p class="prose">Read this document once front-to-back — about 25 minutes — and then keep it as a reference. When you run a stage for the first time, re-read its chapter. When reality diverges from what's described here, treat that as a signal: either reality has something to teach us, or the playbook needs an update. We discuss this every monthly partner meeting.</p>
+  </div>
+
+  <div class="callout nl"><strong>Zo lees je dit document:</strong> de overzichtskaart hieronder geeft de complete reis op één pagina. Daaronder volgt elke fase apart, eerst met een verhalende uitleg en dan met een mechanische kaart (trigger / eigenaar / exit-criterium / SLA / foutpaden). Aan het eind staan RACI, het toolinglandschap, het gat-register en de commissie-economie.</div>
+  <div class="callout en"><strong>How to read:</strong> the overview map below gives the whole journey on one page. Below that, each stage gets its own chapter — first a narrative explanation, then a mechanical card (trigger / owner / exit / SLA / fail-paths). At the end: RACI, tooling map, gap register, commission economics.</div>
+</div></section>
+
+<!-- ============================== OVERVIEW ============================== -->
+<section><div class="container">
+  <h2><span class="nl">De ruggengraat — acht fases in één oogopslag</span><span class="en">The spine — eight stages at a glance</span></h2>
+
+  <p class="nl prose">De ruggengraat is opzettelijk klein gehouden. Veel andere bureaus hebben twintig of dertig stappen in hun verkooppijplijn, met allerlei sub-statussen en gedeelde verantwoordelijkheden. Wij houden het op acht — niet omdat de werkelijkheid simpel is, maar omdat acht hoofdstukken passen in het hoofd van een partner die om half elf 's avonds even snel een lead wil opzoeken. Complexiteit verbergen we in de fases zelf, niet in het overzicht.</p>
+
+  <p class="en prose">The spine is deliberately small. Many agencies have twenty or thirty steps in their sales pipeline, with sub-statuses and shared ownership. We keep it to eight — not because reality is simple, but because eight chapters fit in a partner's head when they're checking a lead at 10:30pm. We hide complexity inside the stages, not in the overview.</p>
+
+  <div class="mermaid-wrap">
+    <div class="mermaid nl" id="diagram-nl">
+flowchart TD
+  classDef acquisition fill:#1d2b4f,stroke:#4a86ff,color:#dbe7ff
+  classDef conversion  fill:#0f3320,stroke:#22c55e,color:#d1fadf
+  classDef delivery    fill:#3a2710,stroke:#f59e0b,color:#fde7c1
+  classDef service     fill:#2a1f4d,stroke:#a78bfa,color:#e9defd
+  classDef renewal     fill:#3a1320,stroke:#f43f5e,color:#ffd5dd
+  classDef fail        fill:#2a1010,stroke:#ef4444,color:#fecaca,stroke-dasharray: 4 3
+
+  S1A[KvK-poll dagelijks]:::acquisition
+  S1B[Google Maps scrape]:::acquisition
+  S1C[Klant-referral<br/>+€75/€100 tegoed]:::acquisition
+  S1D[Partner-referral<br/>+€75]:::acquisition
+  S1E[Inbound]:::acquisition
+  Q[Lead verrijkt + gescoord<br/>= gekwalificeerd]:::acquisition
+
+  S1A --> Q
+  S1B --> Q
+  S1C --> Q
+  S1D --> Q
+  S1E --> Q
+
+  Q --> S2[2 Outreach<br/>telefoon-eerst, &lt;24u SLA]:::conversion
+  S2 -->|verbaal ja| S3[3 Demo live<br/>P95 &lt;60s gen]:::conversion
+  S2 -->|geen gehoor| F2A[2x retry<br/>dan onbereikbaar]:::fail
+  S2 -->|harde nee| F2B[Verloren]:::fail
+  S2 -->|misschien later| F2C[Nurture 90d]:::fail
+
+  S3 -->|zachte ja| S4[4 Sluiten<br/>setup-fee + getekend contract]:::conversion
+  S3 -->|gen >90s| F3A[Fallback: link binnen 10 min]:::fail
+  S3 -->|niet bekeken 48u| F3B[Opvolg-gesprek]:::fail
+
+  S4 -->|beide poorten gehaald| S5[5 Onboarding<br/>intake + huisstijl]:::delivery
+  S4 -->|alleen betaald / alleen getekend| F4A[Herinnering + telefoon]:::fail
+  S4 -->|geen van beide in 5d| F4B[Verloren]:::fail
+
+  S5 -->|eerste design klaar| S6[6 Akkoord & live-gang<br/>7d stilte = akkoord]:::delivery
+  S5 -->|niet-reagerend 14d| F5[Escalatie-script]:::fail
+
+  S6 -->|akkoord OF stilte 7d| GO[Live-gang<br/>DNS + SSL + portal]:::delivery
+  S6 -->|wijzigingen gevraagd| REV[1 herzieningsronde<br/>3d SLA, klok opnieuw]:::delivery
+  REV --> S6
+
+  GO --> S7A[7a Service-leveringen<br/>per pakket]:::service
+  GO --> S7B[7b Klantbeheer<br/>D7 / 30 / 90 / 365]:::service
+
+  S7B -->|gezondheid oranje/rood| SAVE[Save-call playbook]:::service
+  SAVE -->|hersteld| S7B
+  SAVE -->|geweigerd| S8[8 Verlenging / Opzegging]:::renewal
+
+  S7A -->|11 maanden| S8
+  S7B -->|11 maanden| S8
+
+  S8 -->|verlengen / upsell| S7A
+  S8 -->|opzeggen| EXIT[30d uitloop + domein-overdracht<br/>+ data-export + parkeerpagina]:::renewal
+  EXIT -->|+90d| WB[Win-back: halve setup-fee]:::renewal
+  WB -->|geen reactie| ARCHIVE[Archief +180d]:::fail
+    </div>
+
+    <div class="mermaid en" id="diagram-en">
+flowchart TD
+  classDef acquisition fill:#1d2b4f,stroke:#4a86ff,color:#dbe7ff
+  classDef conversion  fill:#0f3320,stroke:#22c55e,color:#d1fadf
+  classDef delivery    fill:#3a2710,stroke:#f59e0b,color:#fde7c1
+  classDef service     fill:#2a1f4d,stroke:#a78bfa,color:#e9defd
+  classDef renewal     fill:#3a1320,stroke:#f43f5e,color:#ffd5dd
+  classDef fail        fill:#2a1010,stroke:#ef4444,color:#fecaca,stroke-dasharray: 4 3
+
+  S1A[KvK daily poll]:::acquisition
+  S1B[Google Maps scrape]:::acquisition
+  S1C[Customer referral<br/>+€75/€100 credit]:::acquisition
+  S1D[Partner referral<br/>+€75]:::acquisition
+  S1E[Inbound]:::acquisition
+  Q[Lead enriched + scored<br/>= qualified]:::acquisition
+
+  S1A --> Q
+  S1B --> Q
+  S1C --> Q
+  S1D --> Q
+  S1E --> Q
+
+  Q --> S2[2 Outreach<br/>phone-first, &lt;24h SLA]:::conversion
+  S2 -->|verbal yes| S3[3 Demo on-call<br/>P95 &lt;60s gen]:::conversion
+  S2 -->|no answer| F2A[Retry x2<br/>then unreachable]:::fail
+  S2 -->|hard no| F2B[Lost]:::fail
+  S2 -->|maybe later| F2C[Nurture 90d]:::fail
+
+  S3 -->|soft yes| S4[4 Close<br/>setup fee + signed contract]:::conversion
+  S3 -->|gen >90s| F3A[Fallback: send link in 10m]:::fail
+  S3 -->|unread 48h| F3B[Follow-up call]:::fail
+
+  S4 -->|both gates met| S5[5 Onboarding<br/>intake call + brand assets]:::delivery
+  S4 -->|paid only / signed only| F4A[Reminder + call]:::fail
+  S4 -->|neither in 5d| F4B[Lost]:::fail
+
+  S5 -->|first design ready| S6[6 Approval & Go-live<br/>7d deemed-approved]:::delivery
+  S5 -->|unresponsive 14d| F5[Escalation script]:::fail
+
+  S6 -->|approve OR silence 7d| GO[Go-live<br/>DNS + SSL + portal]:::delivery
+  S6 -->|changes requested| REV[1 revision round<br/>3d SLA, re-clock]:::delivery
+  REV --> S6
+
+  GO --> S7A[7a Service deliverables<br/>tier-defined]:::service
+  GO --> S7B[7b Client Care<br/>D7 / 30 / 90 / 365]:::service
+
+  S7B -->|health amber/red| SAVE[Save-call playbook]:::service
+  SAVE -->|recovered| S7B
+  SAVE -->|refused| S8[8 Renewal / Churn]:::renewal
+
+  S7A -->|11 months| S8
+  S7B -->|11 months| S8
+
+  S8 -->|renew / upsell| S7A
+  S8 -->|cancel| EXIT[30d grace + domain transfer<br/>+ data export + parking page]:::renewal
+  EXIT -->|+90d| WB[Win-back: half setup fee]:::renewal
+  WB -->|no response| ARCHIVE[Archive +180d]:::fail
+    </div>
+  </div>
+</div></section>
+
+<!-- ============================== STAGE 1 ============================== -->
+<section><div class="container">
+  <h2><span class="num">1</span><span class="nl">Acquisitie — vijf kanalen, één pijplijn</span><span class="en">Acquisition — five channels, one pipeline</span></h2>
+
+  <div class="nl">
+    <p class="prose">Acquisitie is het breedste deel van de trechter. Hier verzamelen we leads uit vijf verschillende bronnen, die ieder hun eigen kostenstructuur en intentie-profiel hebben. Het belangrijkste inzicht is dat de pijplijn zelf vanaf fase 2 identiek is voor alle vijf kanalen — alleen de intrede verschilt en, cruciaal, de commissie-verplichting wordt al op dag één aan de lead gekoppeld zodat de boekhouding zestig dagen later precies weet wie er nog betaald moet worden.</p>
+
+    <p class="prose">Het basisvolume komt uit kanaal A en B, die geautomatiseerd zijn en goedkoop te schalen. Kanaal C en D zijn de hoge-intentie-kanalen waar we ook bereid zijn om voor te betalen — een referral van een tevreden klant of een accountant converteert vele malen beter dan een koud KvK-signaal. Kanaal E (inbound) is vandaag klein, maar groeit naarmate ons merk in Nederland bekender wordt; we ontwerpen vandaag alvast voor de toekomst.</p>
+
+    <p class="prose">Een lead die binnenkomt wordt automatisch verrijkt (Google Maps voor reviews, openingstijden en locatie; een websitecheck om bestaande sites uit te sluiten) en gescoord. Pas wanneer de score boven de drempel ligt en er geen bestaande website is, krijgt de lead de status <code>qualified</code> en wordt hij toegewezen aan de wachtrij van een beller, gesorteerd op score en versheid.</p>
+  </div>
+
+  <div class="en">
+    <p class="prose">Acquisition is the widest part of the funnel. Here we collect leads from five different sources, each with its own cost structure and intent profile. The key insight is that from Stage 2 onward the pipeline is identical for all five channels — only the entry differs, and crucially the commission obligation is attached to the lead on day one so that bookkeeping knows sixty days later exactly who is still owed money.</p>
+
+    <p class="prose">The base volume comes from channels A and B, which are automated and cheap to scale. Channels C and D are the high-intent channels we're willing to pay for — a referral from a happy customer or accountant converts many times better than a cold KvK signal. Channel E (inbound) is small today, but grows as our brand awareness in the Netherlands grows; we design for the future from day one.</p>
+
+    <p class="prose">An incoming lead is automatically enriched (Google Maps for reviews, opening hours, location; a website check to filter out existing sites) and scored. Only when the score is above threshold and there's no existing site does the lead receive status <code>qualified</code> and get assigned to a caller's queue, sorted by score and freshness.</p>
+  </div>
+
+  <table>
+    <thead><tr>
+      <th><span class="nl">Kanaal</span><span class="en">Channel</span></th>
+      <th><span class="nl">Trigger</span><span class="en">Trigger</span></th>
+      <th><span class="nl">Volume / intentie</span><span class="en">Volume / intent</span></th>
+      <th><span class="nl">Kosten</span><span class="en">Cost</span></th>
+      <th><span class="nl">Commissie</span><span class="en">Commission</span></th>
+    </tr></thead>
+    <tbody>
+      <tr><td>A. KvK</td>
+        <td><span class="nl">Nieuwe KvK-inschrijving in vakman-categorie</span><span class="en">New KvK registration in trade category</span></td>
+        <td><span class="nl">Hoog volume, lage intentie</span><span class="en">High volume, low intent</span></td>
+        <td><span class="nl">Gratis signaal</span><span class="en">Free signal</span></td>
+        <td><span class="nl">Geen</span><span class="en">None</span></td></tr>
+      <tr><td>B. Google Maps</td>
+        <td><span class="nl">Bestaand bedrijf met zwakke/ontbrekende site</span><span class="en">Existing business with weak/missing site</span></td>
+        <td><span class="nl">Middel volume, middel intentie</span><span class="en">Medium volume, medium intent</span></td>
+        <td>Apify credits</td>
+        <td><span class="nl">Geen</span><span class="en">None</span></td></tr>
+      <tr><td>C. <span class="nl">Klant-referral</span><span class="en">Customer referral</span></td>
+        <td><span class="nl">Klant verwijst peer via portaal</span><span class="en">Client refers peer via portal</span></td>
+        <td><span class="nl">Laag volume, hoge intentie</span><span class="en">Low volume, high intent</span></td>
+        <td><span class="nl">€75 cash / €100 tegoed</span><span class="en">€75 cash / €100 credit</span></td>
+        <td><span class="nl">Ja</span><span class="en">Yes</span></td></tr>
+      <tr><td>D. <span class="nl">Partner-referral</span><span class="en">Partner referral</span></td>
+        <td><span class="nl">Accountant / KvK-adviseur / brancheorganisatie</span><span class="en">Accountant / KvK advisor / trade association</span></td>
+        <td><span class="nl">Laag-middel, hoge intentie</span><span class="en">Low–medium, high intent</span></td>
+        <td>€75 cash</td>
+        <td><span class="nl">Ja</span><span class="en">Yes</span></td></tr>
+      <tr><td>E. Inbound</td>
+        <td><span class="nl">Prospect vindt ons zelf</span><span class="en">Prospect finds us</span></td>
+        <td><span class="nl">Klein vandaag, groeit met merk</span><span class="en">Small today, grows with brand</span></td>
+        <td><span class="nl">Gratis</span><span class="en">Free</span></td>
+        <td><span class="nl">Nee</span><span class="en">No</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="stage-block acquisition">
+    <div class="meta">
+      <div class="k"><span class="nl">Eigenaar</span><span class="en">Owner</span></div><div><span class="nl">Systeem + partnernetwerk</span><span class="en">System + partner network</span></div>
+      <div class="k"><span class="nl">Code</span><span class="en">Code</span></div><div><code>packages/core/src/kvk/daily-poll.ts</code> · <code>packages/core/src/leads/google-maps-client.ts</code> · <code>packages/core/src/db/lead-status.ts</code></div>
+      <div class="k"><span class="nl">Exit-criterium</span><span class="en">Exit criterion</span></div><div><span class="nl">Lead = <code>qualified</code> en toegewezen aan bellers-wachtrij</span><span class="en">Lead = <code>qualified</code> and routed to caller queue</span></div>
+      <div class="k">SLA</div><div><span class="nl">KvK-poll dagelijks 06:00 NL · Maps weekelijks</span><span class="en">KvK poll daily 06:00 NL · Maps weekly batch</span></div>
+    </div>
+    <div class="fail">
+      <strong><span class="nl">Foutpaden:</span><span class="en">Fail-paths:</span></strong>
+      <span class="nl"> score onder de drempel → <code>nurture</code> (90d herhaling) of <code>archived</code>. Bestaande site gevonden → <code>has_website</code> (uitsluiten of naar "zwakke-site"-pitch). Conflict in referral-attributie → eerst-geschreven wint, conflict gelogd voor partner-review.</span>
+      <span class="en"> score below threshold → <code>nurture</code> (90d re-poll) or <code>archived</code>. Existing site found → <code>has_website</code> (drop or move to "weak-site" pitch lane). Referral attribution conflict → first-write wins, logged for partner review.</span>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============================== STAGE 2 ============================== -->
+<section><div class="container">
+  <h2><span class="num">2</span><span class="nl">Outreach — telefoon eerst, e-mail wacht op de jurist</span><span class="en">Outreach — phone first, email waits for the lawyer</span></h2>
+
+  <div class="nl">
+    <p class="prose">Outreach is de eerste menselijke contactlaag. Vandaag is dit per definitie telefonisch: koude e-mailbenadering naar Nederlandse vakmannen vereist juridische dekking onder "Gerechtvaardigd Belang" en die handtekening hebben we nog niet. Tot die tijd belt een partner — en eigenlijk is dat ook geen tweede keuze. Een telefoongesprek is hoog-bandbreedte, het signaleert dat we serieus zijn, en het stelt ons in staat om op de telefoon zelf de demo te genereren wat onze sterkste sluittruc is.</p>
+
+    <p class="prose">De SLA is hard: <strong>binnen 24 uur na kwalificatie bellen</strong>. KvK-leads zijn vluchtig — een net ingeschreven loodgieter wordt vandaag door iedereen benaderd: notarissen, boekhouders, verzekeraars, en concurrenten. Wie eerst belt heeft een onevenredig groot voordeel. We bouwen het systeem zo dat de bellerswachtrij elke ochtend gevuld is met de beste leads van de afgelopen 24 uur, gesorteerd op score.</p>
+
+    <p class="prose">Het gesprek zelf is opzettelijk kort. Drie minuten van eerste hallo tot het moment waarop we vragen om de demo te mogen tonen. Geen lange pitch, geen verkooppraat. We onderbreken het patroon van een "weer-een-koude-call" door direct transparant te zijn over hoe we aan zijn nummer komen ("via de KvK"), de waarde in één zin samenvatten, om toestemming vragen, één zachte vraag stellen, en dan de haak: "Ik kan nu, terwijl we praten, een werkende demo voor je bouwen. Wil je hem zien?"</p>
+  </div>
+
+  <div class="en">
+    <p class="prose">Outreach is the first human contact layer. Today this is by definition by phone: cold email outreach to Dutch tradespeople requires legal cover under "Legitimate Interest" and we don't have that signature yet. Until then a partner calls — and honestly that's not a fallback. A phone call is high-bandwidth, signals we're serious, and lets us generate the demo on the call itself which is our strongest closing trick.</p>
+
+    <p class="prose">The SLA is hard: <strong>call within 24 hours of qualification</strong>. KvK leads are fleeting — a freshly registered plumber is being contacted today by everyone: notaries, bookkeepers, insurers, competitors. Whoever calls first has a disproportionate advantage. We build the system so the caller queue is loaded every morning with the best leads of the past 24 hours, sorted by score.</p>
+
+    <p class="prose">The call itself is intentionally short. Three minutes from first hello to asking permission for the demo. No long pitch, no sales talk. We break the pattern of "another cold call" by being immediately transparent about where we got their number ("via the KvK"), summarizing value in one sentence, asking permission, asking one soft question, then the hook: "I can build a working demo for you right now while we talk. Want to see it?"</p>
+  </div>
+
+  <h3><span class="nl">Belstructuur — drie minuten tot demo-aanbod</span><span class="en">Call structure — three minutes to demo offer</span></h3>
+  <ol class="nl">
+    <li><strong>Patroononderbreking.</strong> Naam. Bron transparant ("ik zag je via de KvK"). Eén-zin waardepropositie: "Ik help nieuwe [vak]-eigenaren om een website live te krijgen voordat de concurrentie ze opmerkt."</li>
+    <li><strong>Toestemming.</strong> "Heb je 90 seconden?"</li>
+    <li><strong>Zachte ontdekking.</strong> "Ben je al klanten aan het werven? Heb je een websiteplan?"</li>
+    <li><strong>De haak.</strong> "Ik kan nu een werkende preview voor je bouwen terwijl we praten. Wil je hem zien?"</li>
+  </ol>
+  <ol class="en">
+    <li><strong>Pattern interrupt.</strong> Name. Transparent source ("I saw you via the KvK"). One-line value: "I help new [trade] owners get a website live before competitors notice them."</li>
+    <li><strong>Permission.</strong> "Got 90 seconds?"</li>
+    <li><strong>Soft discovery.</strong> "Are you taking customers yet? Got a website plan?"</li>
+    <li><strong>The hook.</strong> "I can build a working preview for you right now while we talk. Want to see it?"</li>
+  </ol>
+
+  <div class="stage-block conversion">
+    <div class="meta">
+      <div class="k"><span class="nl">Eigenaar</span><span class="en">Owner</span></div><div><span class="nl">Beller (partner)</span><span class="en">Caller (partner)</span></div>
+      <div class="k">SLA</div><div><span class="nl">Bellen binnen 24u na kwalificatie</span><span class="en">Call within 24h of qualification</span></div>
+      <div class="k"><span class="nl">Exit-criterium</span><span class="en">Exit criterion</span></div><div><span class="nl">Verbaal akkoord om de demo te zien</span><span class="en">Verbal yes to see the demo</span></div>
+    </div>
+    <div class="fail">
+      <strong><span class="nl">Foutpaden:</span><span class="en">Fail-paths:</span></strong>
+      <span class="nl"> geen gehoor → 2 retries (D+1, D+4) + voicemail/SMS → bij geen reactie op D+7 → <code>unreachable</code>. Harde nee → één ontwapeningsvraag ("helemaal prima — wat werkt al voor je?"), dan <code>lost</code>. "Misschien later" → <code>nurture</code> (90-dagen herhaling). "Stuur eerst info" → vandaag: vriendelijk terugverankeren naar de live demo. Na juridische goedkeuring: triggert het e-mail-spoor met demolink.</span>
+      <span class="en"> no answer → 2 retries (D+1, D+4) + voicemail/SMS → no callback by D+7 → <code>unreachable</code>. Hard no → one disarm question ("totally fine — what's already working for you?"), then <code>lost</code>. "Maybe later" → <code>nurture</code> (90-day re-cadence). "Send me info first" → today: politely re-anchor to the live demo. After legal sign-off: triggers email lane with demo link.</span>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============================== STAGE 3 ============================== -->
+<section><div class="container">
+  <h2><span class="num">3</span><span class="nl">Demo — bouwen tijdens het gesprek</span><span class="en">Demo — build while talking</span></h2>
+
+  <div class="nl">
+    <p class="prose">De demo is het commerciële middelpunt van de hele pijplijn. We hebben er bewust voor gekozen om de website <strong>tijdens het telefoongesprek</strong> te genereren, niet ervoor en niet erna. Dat is een belangrijke keuze met grote operationele consequenties. Vooraf genereren betekent dat we compute verspillen aan leads die nooit opnemen. Achteraf genereren betekent dat we de magische "ik heb dit nu net voor je gebouwd"-moment verliezen, dat veel meer overtuigt dan een mooie pitch ooit kan.</p>
+
+    <p class="prose">Tijdens het bouwen heeft de beller ongeveer 45-60 seconden om de prospect bezig te houden. We gebruiken die tijd niet voor smalltalk, maar voor twee specifieke vragen die direct in de demo terechtkomen: "Welke kleur heeft je bus?" en "Welke handelsnaam wil je bovenaan?" Daarmee is de demo niet generiek maar duidelijk persoonlijk — wat het verschil maakt tussen "leuk" en "ik wil dit hebben".</p>
+
+    <p class="prose">Wat we genereren is een templatevariant die past bij het vak (hovenier, loodgieter, schilder, etc.), voorgevuld met KvK-data (bedrijfsnaam, KvK-nummer, plaats), Google Maps-data (rating, reviews, openingstijden), en een vakspecifieke stockfoto als heldenbeeld. De demolink heeft de vorm <code>[slug].jouwwebsite.nl/demo/[token]</code> en verloopt na <strong>48 uur</strong>. Die korte expiry is opzettelijk: het schept urgentie en voorkomt dat oude demo-links rondzwerven op WhatsApp.</p>
+
+    <p class="prose">De afsluitende vraag op de telefoon is altijd dezelfde: <em>"Open deze link, scroll dertig seconden, en vertel me één ding wat je zou willen veranderen."</em> Eén concrete actie, één concrete vraag — geen abstract "wat denk je ervan?" Het zorgt voor engagement en haalt direct de eerste bezwaren naar boven, terwijl we ze nog kunnen adresseren op de telefoon.</p>
+  </div>
+
+  <div class="en">
+    <p class="prose">The demo is the commercial centerpiece of the entire pipeline. We deliberately chose to generate the website <strong>during the phone call</strong>, not before and not after. That's a meaningful choice with big operational consequences. Pre-generating means wasting compute on leads who never pick up. Post-generating means losing the magic "I just built this for you" moment, which convinces far more than any pitch could.</p>
+
+    <p class="prose">While generating, the caller has about 45–60 seconds to keep the prospect engaged. We don't use that time for small talk but for two specific questions that go directly into the demo: "What colour is your van?" and "What trade name do you want at the top?" That makes the demo feel not generic but distinctly personal — the difference between "nice" and "I want this."</p>
+
+    <p class="prose">What we generate is a template variant matching the trade (gardener, plumber, painter, etc.), pre-filled with KvK data (business name, KvK number, town), Google Maps data (rating, reviews, hours), and a trade-specific stock hero image. The demo link is <code>[slug].jouwwebsite.nl/demo/[token]</code> and expires after <strong>48 hours</strong>. That short expiry is deliberate: it creates urgency and prevents stale demo links from floating around on WhatsApp.</p>
+
+    <p class="prose">The closing question on the call is always the same: <em>"Open this link, scroll for thirty seconds, and tell me one thing you'd change."</em> One concrete action, one concrete question — no abstract "what do you think?" It drives engagement and surfaces the first objections immediately, while we can still address them on the call.</p>
+  </div>
+
+  <div class="callout nl"><strong>Hard technisch vereiste:</strong> demo-generatie P95 &lt; 60 seconden. Vandaag is dat ongemeten — zie gat G1. Als de generatie langer duurt dan 90 seconden, schakelt de beller over op het fallbackscript: "Hij is nog aan het bouwen — ik stuur de link binnen 10 minuten, wat is je beste e-mail of WhatsApp?" — generatie loopt op de achtergrond door, link wordt verstuurd zodra hij klaar is, opvolg-gesprek wordt geboekt voor de volgende dag.</div>
+  <div class="callout en"><strong>Hard technical requirement:</strong> demo generation P95 &lt; 60 seconds. Today this is unmeasured — see gap G1. If generation exceeds 90 seconds, the caller switches to the fallback: "It's still building — I'll send the link in 10 min, what's your best email or WhatsApp?" Generation continues in the background, link sent when ready, follow-up call booked for the next day.</div>
+
+  <div class="stage-block conversion">
+    <div class="meta">
+      <div class="k"><span class="nl">Eigenaar</span><span class="en">Owner</span></div><div><span class="nl">Systeem (gen) + Beller (vertelt tijdens wachten)</span><span class="en">System (gen) + Caller (narrate during hold)</span></div>
+      <div class="k"><span class="nl">Trigger</span><span class="en">Trigger</span></div><div><span class="nl">Beller klikt "Genereer demo" tijdens het gesprek</span><span class="en">Caller clicks "Generate demo" mid-call</span></div>
+      <div class="k"><span class="nl">Exit-criterium</span><span class="en">Exit criterion</span></div><div><span class="nl">Demo gezien op de telefoon EN zachte ja</span><span class="en">Demo seen on the call AND soft yes</span></div>
+    </div>
+    <div class="fail">
+      <strong><span class="nl">Foutpaden:</span><span class="en">Fail-paths:</span></strong>
+      <span class="nl"> gen &gt;90s → fallback "stuur binnen 10 min". Niet bekeken na 24u → SMS-nudge. Niet bekeken na 48u → URL verloopt → opvolg-gesprek met optie om verse demo te genereren. "Ziet er slecht uit" → vraag specifiek wat → variant opnieuw genereren op de telefoon OF escaleren naar handmatig design.</span>
+      <span class="en"> gen &gt;90s → fallback "I'll send within 10 min". Unread 24h → SMS nudge. Unread 48h → URL expires → follow-up call with option to re-trigger fresh demo. "Looks bad" → ask what specifically → regenerate variant on the call OR escalate to manual design.</span>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============================== STAGE 4 ============================== -->
+<section><div class="container">
+  <h2><span class="num">4</span><span class="nl">Sluiten — geld op tafel en handtekening, anders geen werk</span><span class="en">Close — money on the table and signature, or no work</span></h2>
+
+  <div class="nl">
+    <p class="prose">Dit is de meest belangrijke commerciële beslissing in het hele playbook: <strong>we beginnen pas met productiewerk wanneer de setup-fee is betaald én het contract getekend is</strong>. Niet één van de twee — beide. We hebben deze regel zwaar bediscussieerd en bewust gekozen voor de strengere variant, omdat de alternatieven duidelijk pijnlijker zijn: ofwel doen we werk voor mensen die nooit betalen, ofwel beginnen we met design en hebben we een spook-klant die nooit feedback geeft.</p>
+
+    <p class="prose">De praktische uitvoering is dat de beller nog op het gesprek (of in een opvolg-gesprek binnen 24 uur) één concrete actie uitvoert: hij drukt op "Stuur sluitpakket" in de admin. Dat triggert direct drie dingen — een Stripe-betaallink voor de setup-fee, een e-handtekening-link voor het contract, en een bevestigingsmail die de twee links samenbrengt en uitlegt wat er nu gebeurt. De prospect krijgt op die manier alles op één moment, wat psychologisch belangrijk is: het signaleert dat we klaar zijn om te starten zodra hij dat is.</p>
+
+    <p class="prose">De pakketkeuze gebeurt op basis van wat de beller tijdens de ontdekking heeft gehoord. <strong>Standaard kiezen we Essential</strong> (€249 setup + €49/maand) voor eerste-keer-vakmannen — die hebben primair een aanwezigheid online nodig, niet een marketing-engine. We upselen alleen naar Professional of Enterprise als de prospect expliciet behoefte uitsprak aan reviews-automatisering, content of strategie-begeleiding. Te vroeg upselen schaadt vertrouwen.</p>
+
+    <p class="prose">Wat als de prospect terugschrikt voor de prijs? De prijs is wat hij is. We onderhandelen niet live. Als er behoefte is aan een aangepast aanbod (groter project, multi-locatie), escaleert de beller naar een partner — dat valt buiten dit Sluiten-proces en gaat richting Custom-pakket.</p>
+  </div>
+
+  <div class="en">
+    <p class="prose">This is the most important commercial decision in the whole playbook: <strong>we only start production work when the setup fee is paid AND the contract is signed</strong>. Not one or the other — both. We debated this rule extensively and intentionally chose the stricter version because the alternatives are clearly more painful: either we do work for people who never pay, or we start designing and end up with a ghost-client who never gives feedback.</p>
+
+    <p class="prose">In practice, the caller — still on the call (or on a follow-up within 24h) — executes one concrete action: hitting "Send close pack" in admin. That triggers three things at once — a Stripe payment link for the setup fee, an e-sign link for the contract, and a confirmation email that brings the two links together and explains what happens next. The prospect gets everything in one moment, which is psychologically important: it signals we're ready to start the moment they are.</p>
+
+    <p class="prose">Package choice is based on what the caller heard during discovery. <strong>Default to Essential</strong> (€249 setup + €49/mo) for first-time tradespeople — they need an online presence first, not a marketing engine. We upsell to Professional or Enterprise only if the prospect explicitly described needing review automation, content, or strategy support. Premature upselling hurts trust.</p>
+
+    <p class="prose">What if the prospect balks at the price? The price is the price. We don't negotiate live. If there's a genuine need for a custom offer (larger project, multi-location), the caller escalates to a partner — that falls outside this Close process and moves toward the Custom package.</p>
+  </div>
+
+  <div class="callout nl"><strong>Commissie firing:</strong> als de lead een <code>referrer_client_id</code> of <code>referrer_partner_id</code> heeft, dan flipt de openstaande commissie-verplichting naar "verdiend, betaalbaar over 30 dagen" zodra de setup-fee binnen is. De commissie vervalt als de klant binnen die 30 dagen opzegt (clawback-venster).</div>
+  <div class="callout en"><strong>Commission firing:</strong> if the lead has a <code>referrer_client_id</code> or <code>referrer_partner_id</code>, the unpaid commission obligation flips to "earned, payable in 30 days" the moment the setup fee clears. Commission is forfeited if the customer cancels within those 30 days (clawback window).</div>
+
+  <div class="stage-block conversion">
+    <div class="meta">
+      <div class="k"><span class="nl">Eigenaar</span><span class="en">Owner</span></div><div><span class="nl">Beller (geen overdracht — momentum telt)</span><span class="en">Caller (no handoff — momentum matters)</span></div>
+      <div class="k"><span class="nl">Trigger</span><span class="en">Trigger</span></div><div><span class="nl">Zachte ja op de demo</span><span class="en">Soft yes on the demo</span></div>
+      <div class="k"><span class="nl">Exit-criterium</span><span class="en">Exit criterion</span></div><div><span class="nl"><strong>Setup-fee betaald EN contract getekend.</strong> Lead → klant; 12-taken-checklist spawnt automatisch; Project Lead krijgt notificatie.</span><span class="en"><strong>Setup fee paid AND contract signed.</strong> Lead → client; 12-task checklist auto-spawns; Project Lead notified.</span></div>
+    </div>
+    <div class="fail">
+      <strong><span class="nl">Foutpaden:</span><span class="en">Fail-paths:</span></strong>
+      <span class="nl"> betaald maar niet getekend na 48u → herinneringsmail + opvolg-gesprek door beller. Getekend maar niet betaald na 48u → idem. Geen van beide na 5 dagen → 1 persoonlijk opvolg-gesprek → bij geen actie → <code>lost</code>. Vraagt om custom prijs → escaleer naar partner; niet ter plekke onderhandelen. Restitutiebeleid: volledige terugbetaling binnen 14 dagen na betaling, daarna niet (gat G7 — exact bevestigen).</span>
+      <span class="en"> paid but unsigned after 48h → reminder email + caller follow-up. Signed but unpaid 48h → same. Neither after 5 days → 1 personal follow-up call → if no action → <code>lost</code>. Asked for custom price → escalate to partner; don't negotiate live. Refund policy: full refund within 14 days of payment, none after (gap G7 — confirm exact).</span>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============================== STAGE 5 ============================== -->
+<section><div class="container">
+  <h2><span class="num">5</span><span class="nl">Onboarding — de eerste echte productie-sprint</span><span class="en">Onboarding — the first real production sprint</span></h2>
+
+  <div class="nl">
+    <p class="prose">Onboarding begint zodra beide poorten van fase 4 gepasseerd zijn. Het systeem flipt de lead naar klant, spawnt automatisch een 12-taken-checklist, en stuurt de Project Lead een notificatie. De Project Lead is een nieuwe rol vanaf hier — niet meer de beller — omdat de aard van het werk verandert van overtuigen naar leveren. De overdracht moet warm zijn: de beller stuurt een korte interne overdracht-notitie ("hij wil graag X, hij is voorzichtig met Y, hij heeft het pakket Essential gekozen omdat Z").</p>
+
+    <p class="prose">Het centrale moment in onboarding is de <strong>intake call van 30 minuten</strong>. We willen die binnen 3 werkdagen na het sluiten gepland hebben. Niet langer wachten — momentum is brandstof, en mensen die net hebben betaald willen het gevoel hebben dat het rolt. De intake gebruikt een vaste vragenlijst van 15 vragen: diensten, werkgebied, USPs, openingstijden, social profiles, te tonen reviews, toon van de tekst, beschikbare foto's, must-haves en must-avoids. Die vragenlijst staat nog niet vast (gat G3) en moet als eerste worden geschreven.</p>
+
+    <p class="prose">Twee belangrijke beslissingen worden tijdens de intake genomen. De eerste is <strong>het domein</strong>: standaard registreren wij het op zijn naam via TransIP. De klant zegt welke domeinnaam hij wil (bijvoorbeeld <code>hovenierbakker.nl</code>) en we registreren binnen 24 uur. Voor het geval zijn eerste keuze niet beschikbaar is, vragen we tijdens de intake naar twee back-up-namen. De tweede is <strong>e-mail</strong>: drie opties — alleen forwarding (gratis), Google Workspace doorgesproken (€6/gebruiker/maand), of hij regelt het zelf.</p>
+
+    <p class="prose">De huisstijl-assets worden tegelijk verzameld via een uploadlink: logo, foto's, eventuele bestaande tekst. Als hij niets bruikbaars heeft, vallen we terug op een fotograaf-doorverwijzing of een trade-specifieke stockbibliotheek. Dat blokkeert nooit — we beginnen met placeholders en vragen later opnieuw bij de design-goedkeuring.</p>
+
+    <p class="prose">Vanaf dat moment heeft de Project Lead alle ingrediënten om de eerste versie te bouwen. De website-builder agent draait, vult Directus met content, en binnen 7 werkdagen na de intake staat de eerste versie klaar voor goedkeuring.</p>
+  </div>
+
+  <div class="en">
+    <p class="prose">Onboarding begins the moment both gates from Stage 4 are passed. The system flips the lead to client, auto-spawns a 12-task checklist, and notifies the Project Lead. Project Lead is a new role from here on — no longer the caller — because the nature of the work shifts from convincing to delivering. The handoff must be warm: the caller writes a short internal handoff note ("he wants X, cautious about Y, picked Essential because Z").</p>
+
+    <p class="prose">The central moment of onboarding is the <strong>30-minute intake call</strong>. We want it scheduled within 3 working days of closing. Don't wait longer — momentum is fuel, and people who just paid want to feel things are moving. Intake uses a fixed 15-question form: services, service area, USPs, hours, social profiles, reviews to feature, tone, available photos, must-haves, must-avoids. That form doesn't exist yet (gap G3) and is the first thing to write.</p>
+
+    <p class="prose">Two important decisions are made during intake. First is <strong>the domain</strong>: by default we register in their name via TransIP. The client tells us which domain (e.g. <code>hovenierbakker.nl</code>) and we register within 24 hours. In case the first choice is unavailable, intake captures two backups. Second is <strong>email</strong>: three options — forwarding only (free), Google Workspace as passthrough (€6/user/month), or they handle it themselves.</p>
+
+    <p class="prose">Brand assets are gathered in parallel via an upload link: logo, photos, any existing text. If they have nothing usable, we fall back to a photographer referral or trade-specific stock library. This never blocks — we proceed with placeholders and ask again at design approval.</p>
+
+    <p class="prose">From that point the Project Lead has every ingredient needed to build the first version. The website-builder agent runs, fills Directus with content, and within 7 working days of intake the first version is ready for approval.</p>
+  </div>
+
+  <div class="stage-block delivery">
+    <div class="meta">
+      <div class="k"><span class="nl">Eigenaar</span><span class="en">Owner</span></div><div>Project Lead</div>
+      <div class="k">SLA</div><div><span class="nl">Intake binnen 3 wd · eerste design binnen 7 wd</span><span class="en">Intake within 3 wd · first design within 7 wd</span></div>
+      <div class="k"><span class="nl">Exit-criterium</span><span class="en">Exit criterion</span></div><div><span class="nl">Eerste versie staat op preview-URL · intake compleet · domein geregistreerd</span><span class="en">First version on preview URL · intake captured · domain registered</span></div>
+    </div>
+    <div class="fail">
+      <strong><span class="nl">Foutpaden:</span><span class="en">Fail-paths:</span></strong>
+      <span class="nl"> niet-reagerend 3d → herinnering. 7d → telefoon van Project Lead. 14d → escalatie-script: "We moeten beginnen of het project pauzeren — bevestig vóór [datum]." Huisstijl-assets ontbreken → ga door met placeholders, vraag opnieuw bij goedkeuring; nooit blokkeren.</span>
+      <span class="en"> unresponsive 3d → reminder. 7d → Project Lead phone call. 14d → escalation script: "We need to start or pause the project — confirm by [date]." Brand assets missing → proceed with placeholders, ask again at approval; never block.</span>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============================== STAGE 6 ============================== -->
+<section><div class="container">
+  <h2><span class="num">6</span><span class="nl">Akkoord & live-gang — de anti-spook-machine</span><span class="en">Approval & go-live — the anti-ghosting machine</span></h2>
+
+  <div class="nl">
+    <p class="prose">Dit is het moment in de pijplijn waar veel bureaus stranden. Een klant heeft betaald, het design staat klaar, en dan… stilte. Geen reactie, geen feedback, geen goedkeuring. Het project blijft hangen, soms wekenlang, soms maanden. Dat kost tijd, gemoedsrust, en cashflow — want recurring revenue start pas zodra de site live is.</p>
+
+    <p class="prose">Onze oplossing is een <strong>7-daags 'stilte-is-akkoord'-mechanisme</strong>. Wanneer het eerste design klaar is, sturen we een goedkeuringsmail met een link naar de preview-site, een formulier met drie knoppen (Akkoord / Wijzigingen aanvragen / Afwijzen), en een expliciete deadline: "We hebben je reactie binnen 7 kalenderdagen nodig. Als we niets horen, publiceren we de site op [datum] zoals overeengekomen in je contract." Op dag 3 gaat een geautomatiseerde herinnering uit. Op dag 6 een meer dringende plus een telefoontje van de Project Lead.</p>
+
+    <p class="prose">Op dag 7 zijn er drie uitkomsten. Bij <strong>akkoord</strong> start de geautomatiseerde live-gang procedure direct (DNS-cutover, SSL, e-mail-activatie — duurt ongeveer 10 minuten). Bij <strong>wijzigingen gevraagd</strong> doen we één herzieningsronde met een 3-daagse SLA aan onze kant, waarna de 7-daagse klok opnieuw begint. Na twee herzieningsrondes geldt een wijzigingstoeslag volgens een addendum dat nog moet worden opgesteld (gat G5). Bij <strong>geen reactie</strong> publiceert het systeem automatisch — maar alleen als het contract de juridisch geverifieerde 'stilte-is-akkoord'-clausule bevat.</p>
+
+    <p class="prose">Dat laatste is een blokker (gat G6): zonder lawyer-vetted clausule mogen we niet automatisch publiceren. Tot die clausule rond is, valt het systeem terug op "auto-pauze + telefoontje van partner" in plaats van auto-publicatie. Dat is goed te overzien — we verliezen het automatische karakter maar behouden de deadline-druk.</p>
+
+    <p class="prose">De live-gang zelf is volledig geautomatiseerd: TransIP API wijst apex en www naar Cloudflare Pages, SSL wordt automatisch geprovisioneerd, e-mail forwarding of Workspace wordt geactiveerd, de site wordt verplaatst van preview-URL naar de eigen domeinnaam, de oude demo-URL blijft 7 dagen actief als redirect, en de klant krijgt een welkomstmail met zijn live URL en portal-login.</p>
+  </div>
+
+  <div class="en">
+    <p class="prose">This is the moment in the pipeline where many agencies get stuck. A client has paid, the design is ready, and then… silence. No response, no feedback, no approval. The project hangs, sometimes for weeks, sometimes months. That costs time, peace of mind, and cashflow — because recurring revenue only starts when the site is live.</p>
+
+    <p class="prose">Our solution is a <strong>7-day 'silence-equals-approval' mechanism</strong>. When the first design is ready we send an approval email with a link to the preview site, a form with three buttons (Approve / Request changes / Reject), and an explicit deadline: "We need your response within 7 calendar days. If we hear nothing, we publish the site on [date] as agreed in your contract." On day 3 an automated reminder goes out. On day 6 a more urgent one plus a phone call from the Project Lead.</p>
+
+    <p class="prose">On day 7 there are three outcomes. With <strong>approval</strong> the automated go-live procedure starts immediately (DNS cutover, SSL, email activation — about 10 minutes). With <strong>changes requested</strong> we do one revision round with a 3-day SLA on our side, after which the 7-day clock restarts. After two revision rounds, a change fee applies per an addendum still to be drafted (gap G5). With <strong>no response</strong> the system auto-publishes — but only if the contract contains the lawyer-vetted 'silence-equals-approval' clause.</p>
+
+    <p class="prose">That last point is a blocker (gap G6): without the lawyer-vetted clause we cannot auto-publish. Until that clause is in place, the system falls back to "auto-pause + partner phone call" instead of auto-publish. That's manageable — we lose the automated character but keep the deadline pressure.</p>
+
+    <p class="prose">Go-live itself is fully automated: TransIP API points apex and www to Cloudflare Pages, SSL is auto-provisioned, email forwarding or Workspace is activated, the site moves from preview URL to its own domain, the old demo URL stays active for 7 days as a redirect, and the client receives a welcome email with their live URL and portal login.</p>
+  </div>
+
+  <div class="stage-block delivery">
+    <div class="meta">
+      <div class="k"><span class="nl">Eigenaar</span><span class="en">Owner</span></div><div>Project Lead</div>
+      <div class="k"><span class="nl">Mechanisme</span><span class="en">Mechanic</span></div><div><span class="nl"><strong>7-daagse stilte-is-akkoord-clausule.</strong> Goedkeuringsmail → D3 nudge → D6 nudge + telefoon → D7 uitkomst</span><span class="en"><strong>7-day deemed-approved.</strong> Approval email → D3 nudge → D6 nudge + call → D7 outcome</span></div>
+      <div class="k"><span class="nl">Live-gang</span><span class="en">Go-live</span></div><div><span class="nl">DNS-cutover (TransIP) → SSL (Cloudflare) → e-mail activeren → demo-URL 7d als redirect → portal-login per mail</span><span class="en">DNS cutover (TransIP) → SSL (Cloudflare) → email activate → demo URL kept 7d as redirect → portal login emailed</span></div>
+      <div class="k"><span class="nl">Kritiek</span><span class="en">Critical</span></div><div><span class="nl">⚠ Contract MOET de jurist-geverifieerde 'stilte-is-akkoord'-clausule bevatten (gat G6). Tot die tijd: auto-pauze + telefoon door partner.</span><span class="en">⚠ Contract MUST contain lawyer-vetted "deemed-approved" clause (gap G6). Until then: auto-pause + partner call.</span></div>
+    </div>
+    <div class="fail">
+      <strong><span class="nl">Foutpaden:</span><span class="en">Fail-paths:</span></strong>
+      <span class="nl"> DNS-cutover faalt → rollback naar preview-URL, melding aan Project Lead, handmatige fix binnen 24u. SSL faalt → 4u uitloop → universal cert. Klant probeert te weigeren ná stilte-is-akkoord → contractclausule wordt ingeroepen.</span>
+      <span class="en"> DNS cutover fails → rollback to preview URL, alert Project Lead, manual fix within 24h. SSL fails → 4h grace → universal cert. Client tries to refuse after deemed-approved → contract clause invoked.</span>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============================== STAGE 7a ============================== -->
+<section><div class="container">
+  <h2><span class="num">7a</span><span class="nl">Service — wat we maandelijks leveren per pakket</span><span class="en">Service — what we deliver monthly per tier</span></h2>
+
+  <div class="nl">
+    <p class="prose">Vanaf de live-gang loopt het werk in twee parallelle sporen: <strong>service-leveringen</strong> (dit hoofdstuk) en <strong>klantbeheer</strong> (volgende hoofdstuk). Service is wat we feitelijk produceren elke maand — blogposts, GBP-updates, compliance-pagina's, rapporten — en dat is afhankelijk van het pakket dat de klant heeft gekozen. Klantbeheer is hoe we de relatie onderhouden, en dat is universeel — iedere klant, ongeacht pakket, krijgt dezelfde menselijke aandachtsritmiek.</p>
+
+    <p class="prose">De motor onder service is een lus van vier stappen. Stap 1: een AI-agent maakt een concept (Haiku voor blog/GBP, Sonnet voor moeilijker werk). Het concept landt als draft in Directus. Stap 2: een operator (een partner, of later een operations-medewerker) bekijkt het concept in Workspace v2. SLA: binnen 24 uur na concept. Stap 3 (alleen Pro+): blog-concepten kunnen worden gedeeld met de klant voor een duim-omhoog vóór publicatie, met dezelfde 24u-stilte-is-akkoord-logica als bij de design-goedkeuring. Stap 4: publiceren → Directus webhook → Astro rebuild → Cloudflare deploy. De activiteit verschijnt in de portal van de klant zodat hij ziet wat er die maand is gebeurd.</p>
+
+    <p class="prose">Iedere agent heeft een maandelijkse token-budget per klant. Bij 80% gebruik gaat er een melding naar de operator. Bij 100% pauzeert de agent en krijgt de Project Lead een melding — dan moeten we óf een tier-upgrade voorstellen, óf de levering aanhouden tot de volgende maand.</p>
+  </div>
+
+  <div class="en">
+    <p class="prose">From go-live, work runs in two parallel tracks: <strong>service deliverables</strong> (this chapter) and <strong>client care</strong> (next chapter). Service is what we actually produce each month — blog posts, GBP updates, compliance pages, reports — and that depends on the package the client chose. Client Care is how we maintain the relationship, and that's universal — every client, regardless of tier, gets the same human attention rhythm.</p>
+
+    <p class="prose">The engine under service is a four-step loop. Step 1: an AI agent drafts (Haiku for blog/GBP, Sonnet for harder work). The draft lands in Directus. Step 2: an operator (a partner, or later an ops hire) reviews in Workspace v2. SLA: within 24h of draft. Step 3 (Pro+ only): blog drafts can be shared with the client for a thumbs-up before publishing, with the same 24h silence-equals-approval logic as design approval. Step 4: publish → Directus webhook → Astro rebuild → Cloudflare deploy. The activity appears in the client's portal so they see what happened that month.</p>
+
+    <p class="prose">Every agent has a monthly token budget per client. At 80% usage, an alert goes to the operator. At 100%, the agent pauses and the Project Lead is notified — then we either propose a tier upgrade or hold delivery until next month.</p>
+  </div>
+
+  <table>
+    <thead><tr>
+      <th><span class="nl">Levering</span><span class="en">Deliverable</span></th>
+      <th>Essential</th><th>Professional</th><th>Enterprise</th>
+    </tr></thead>
+    <tbody>
+      <tr><td><span class="nl">Hosting + SSL + uptime</span><span class="en">Hosting + SSL + uptime</span></td><td>✓</td><td>✓</td><td>✓</td></tr>
+      <tr><td><span class="nl">Compliance-pagina's (privacy, voorwaarden, Dienstenwet)</span><span class="en">Compliance pages (privacy, terms, Dienstenwet)</span></td><td>✓</td><td>✓</td><td>✓</td></tr>
+      <tr><td><span class="nl">GBP-setup + 10-directory NAP-sync</span><span class="en">GBP setup + 10-directory NAP sync</span></td><td>✓</td><td>✓</td><td>✓</td></tr>
+      <tr><td><span class="nl">Automatische review-verzameling</span><span class="en">Auto review collection</span></td><td>—</td><td>✓</td><td>✓</td></tr>
+      <tr><td><span class="nl">SEO-blogposts</span><span class="en">SEO blog posts</span></td><td>—</td><td>2/<span class="nl">mnd</span><span class="en">mo</span></td><td>4/<span class="nl">mnd</span><span class="en">mo</span></td></tr>
+      <tr><td><span class="nl">Wekelijkse GBP-posts</span><span class="en">Weekly GBP posts</span></td><td>—</td><td>✓</td><td>✓</td></tr>
+      <tr><td><span class="nl">Offerte-formulier + e-mailsequentie</span><span class="en">Quote form + email sequence</span></td><td>—</td><td>✓</td><td>✓</td></tr>
+      <tr><td><span class="nl">Maandelijkse GEO-scan (romaix-geo)</span><span class="en">Monthly GEO scan (romaix-geo)</span></td><td>—</td><td>✓</td><td>✓</td></tr>
+      <tr><td><span class="nl">Maandelijks performance-rapport</span><span class="en">Monthly performance report</span></td><td>—</td><td>—</td><td>✓</td></tr>
+      <tr><td><span class="nl">Maandelijkse strategie-call (30 min)</span><span class="en">Monthly strategy call (30 min)</span></td><td>—</td><td>—</td><td>✓</td></tr>
+      <tr><td><span class="nl">Seizoenscampagne</span><span class="en">Seasonal campaign</span></td><td>—</td><td>—</td><td><span class="nl">kwartaal</span><span class="en">quarterly</span></td></tr>
+      <tr><td><span class="nl">Priority support (4u, kantooruren)</span><span class="en">Priority support (4h, biz hours)</span></td><td>—</td><td>—</td><td>✓</td></tr>
+    </tbody>
+  </table>
+
+  <div class="stage-block service">
+    <div class="meta">
+      <div class="k"><span class="nl">Eigenaar</span><span class="en">Owner</span></div><div>Tier Ops</div>
+      <div class="k"><span class="nl">Lus</span><span class="en">Loop</span></div><div><span class="nl">Agent draft → operator review (24u SLA) → optionele klant-preview (Pro+) → publish → activity log naar portal</span><span class="en">Agent draft → operator review (24h SLA) → optional client preview (Pro+) → publish → activity log to portal</span></div>
+    </div>
+    <div class="fail">
+      <strong><span class="nl">Foutpaden:</span><span class="en">Fail-paths:</span></strong>
+      <span class="nl"> agent-output 3× onacceptabel → skill-bestand reviewen (skill drift). Klant wijst content herhaaldelijk af → save-call triggeren. Maanddoel gemist (bijv. 1 blog ipv 2 in een Pro-maand) → inhaalpost volgende maand + excuusmail. 2× achtereen → 1 maand gratis krediet (gat G8 — vastleggen als SLA-kredietbeleid).</span>
+      <span class="en"> agent unacceptable 3× in a row → skill review (skill drift). Client repeatedly rejects → save-call triggered. Monthly target missed (e.g. 1 blog of 2 in a Pro month) → makeup post next month + apology email. 2× consecutive → 1 month free credit (gap G8 — codify as SLA credit policy).</span>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============================== STAGE 7b ============================== -->
+<section><div class="container">
+  <h2><span class="num">7b</span><span class="nl">Klantbeheer — de menselijke ritmiek</span><span class="en">Client Care — the human rhythm</span></h2>
+
+  <div class="nl">
+    <p class="prose">Service-leveringen schalen met het pakket. Klantbeheer schaalt met de relatie. Iedere klant — Essential of Enterprise — heeft een mens nodig die af en toe vraagt hoe het gaat, niet om iets te verkopen, maar omdat dat het verschil is tussen een transactie en een lange-termijn klantrelatie. Voor de eerste ~50 klanten is dat één partner: de Account Manager. Daarna evalueren we of een aparte CSM-rol noodzakelijk is.</p>
+
+    <p class="prose">De ritmiek bestaat uit vier vaste contactmomenten: <strong>dag 7</strong> (10 minuten welkomst-call: "is er iets stuk? Heb je nog iets gemist?"), <strong>dag 30</strong> (e-mail met portal-link: wat hebben we deze maand opgeleverd, en kun je een review schrijven?), <strong>dag 90/180/270</strong> (1-vraag NPS plus open tekst: hoe gaat het?), en <strong>maand 11</strong> (30 minuten jaarreview: verlengen, upsell, vraag om referral). Alle contactmomenten staan automatisch in de agenda van de Account Manager en alle e-mails worden automatisch gegenereerd op basis van de activity log van de agents.</p>
+
+    <p class="prose">Onder dat ritme draait een <strong>health score</strong> die dagelijks per klant wordt berekend: 40% NPS + 30% betalingsstatus + 15% loginactiviteit + 15% publicatietempo. Groen (boven 75) betekent geen actie. Oranje (50-75) triggert automatisch een save-call binnen 5 dagen. Rood (onder 50) triggert een onmiddellijke melding aan de Account Manager én pauzeert eventuele upsell-uitreiking.</p>
+
+    <p class="prose">De save-call zelf is geen verkooppraatje. We luisteren eerst — we vragen "Ik zag [signaal]. Wat is er aan de hand?" Daarna identificeren we de oorzaak: technisch probleem, gat tussen verwachting en levering, financiële stress aan de kant van de klant, of "ik zie de waarde niet". Voor elke oorzaak hebben we een passend aanbod klaar: probleem oplossen plus 1 maand krediet, downgrade of pauze-maand, betalings-uitstel, of een real-time walkthrough van de portal en GEO-scan. Als de klant alsnog wil opzeggen, accepteer dat — een gracieuze exit is beter dan een vastgehouden ongelukkige klant.</p>
+  </div>
+
+  <div class="en">
+    <p class="prose">Service deliverables scale with package. Client Care scales with relationship. Every client — Essential or Enterprise — needs a human who occasionally asks how things are going, not to sell something but because that's the difference between a transaction and a long-term client relationship. For the first ~50 customers that's one partner: the Account Manager. After that we evaluate whether a dedicated CSM role is needed.</p>
+
+    <p class="prose">The rhythm consists of four fixed touchpoints: <strong>day 7</strong> (10-minute welcome call: "is anything broken? Did you miss anything?"), <strong>day 30</strong> (email with portal link: here's what we shipped this month, would you write a review?), <strong>day 90/180/270</strong> (1-question NPS plus free text: how's it going?), and <strong>month 11</strong> (30-minute annual review: renew, upsell, ask for referral). All touchpoints automatically appear in the Account Manager's calendar and all emails are auto-generated from the agent activity log.</p>
+
+    <p class="prose">Under that rhythm runs a <strong>health score</strong> computed daily per client: 40% NPS + 30% payment status + 15% login activity + 15% publish rate. Green (above 75) means no action. Amber (50-75) auto-triggers a save-call within 5 days. Red (below 50) triggers an immediate alert to the Account Manager AND pauses any upsell outreach.</p>
+
+    <p class="prose">The save-call itself is not a sales script. We listen first — we ask "I noticed [signal]. What's going on?" Then we identify root cause: technical issue, gap between expectation and delivery, financial stress on the client's side, or "I don't see the value." For each cause we have a matched offer ready: fix the problem plus 1 month credit, downgrade or pause-month, payment hold, or a real-time walkthrough of the portal and GEO scan. If the client still wants to cancel, accept it — a graceful exit is better than a held-on unhappy client.</p>
+  </div>
+
+  <div class="stage-block service">
+    <div class="meta">
+      <div class="k"><span class="nl">Eigenaar</span><span class="en">Owner</span></div><div><span class="nl">Account Manager (één partner — eerste ~50 klanten)</span><span class="en">Account Manager (one partner — first ~50 customers)</span></div>
+      <div class="k"><span class="nl">Health-formule</span><span class="en">Health formula</span></div><div>NPS 40% + Payment 30% + Activity 15% + Publish 15%</div>
+      <div class="k"><span class="nl">Drempels</span><span class="en">Thresholds</span></div><div>🟢 &gt;75 · 🟡 50–75 · 🔴 &lt;50</div>
+    </div>
+    <div class="fail">
+      <strong><span class="nl">Foutpaden:</span><span class="en">Fail-paths:</span></strong>
+      <span class="nl"> save-call geweigerd → opzeg-flow per fase 8 plannen. AM-werkdruk &gt;10 oranje/rood tegelijk → trigger CSM-aannemings-gesprek.</span>
+      <span class="en"> save-call refused → cancel flow per Stage 8. AM workload &gt;10 amber/red simultaneously → trigger CSM hire conversation.</span>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============================== STAGE 8 ============================== -->
+<section><div class="container">
+  <h2><span class="num">8</span><span class="nl">Verlenging · upgrade · opzegging — eindelijk een gesprek over de toekomst</span><span class="en">Renewal · upgrade · churn — finally a conversation about the future</span></h2>
+
+  <div class="nl">
+    <p class="prose">Maand 11 is geen detail in een spreadsheet — het is een echte 30-minuten-call met een doel en een voorbereidingssamenvatting. De Account Manager krijgt automatisch een taak met de cijfers: pakket, MRR, lifetime value, content geleverd, NPS-historie, GEO-score-trend. Daarmee voert hij het gesprek vanuit informatie, niet vanuit gewoonte. De drie doelen liggen in volgorde: eerst verlengen, dan upsell naar een hoger pakket, dan vragen om één naam voor referral. Als het tweede of derde doel niet haalbaar is, is dat geen mislukt gesprek — verlengen alleen is meer dan goed genoeg.</p>
+
+    <p class="prose">Wanneer een klant zegt: "ik wil stoppen", reageren we op dezelfde dag. Geen verdedigend script meer — die kans is voorbij in fase 7b. Wat we wel doen is de opzeggingsvoorwaarden schriftelijk bevestigen: opzegtermijn (gat G10 — voorgesteld: einde huidige betaalde maand), data-export beschikbaar, domein-overdrachtsbeleid. We starten een 30-daagse uitloopperiode waarin de site live blijft, content-publicatie pauzeert, en de domein-overdracht (op verzoek) op dag 1 wordt geïnitieerd.</p>
+
+    <p class="prose">Op dag 30 gaat de site offline en wordt vervangen door een eenvoudige parkeerpagina ("Deze site wordt niet meer onderhouden"). De portal-toegang eindigt en een CMS-export wordt naar de klant gemaild. Op dag 60 wordt alles definitief gearchiveerd volgens GDPR-bewaartermijnen (gat G11 — exact vast te leggen per datatype).</p>
+
+    <p class="prose">Het <strong>domein-overdrachtsbeleid</strong> is een klein detail met grote symbolische waarde. We hebben het domein op zijn naam geregistreerd, maar als de klant vertrekt geven we het mee — kosteloos, binnen 14 dagen na opzegging. We blokkeren alleen bij openstaande betalingen. Na 90 dagen post-cancel zonder verzoek geven we het domein vrij. Die houding kost ons soms een domein, maar levert ons goodwill op die zich uitbetaalt in mond-tot-mond reclame in de markt.</p>
+
+    <p class="prose">Tot slot een <strong>win-back</strong>-lus: 30 dagen na opzegging stuurt de Account Manager een vrijblijvende check-in (geen pitch). Op +90 dagen volgt een aanbod ("kom terug voor halve setup-fee"). Op +180 dagen plaatsen we de oude klant op een nurture-lijst zonder verdere outreach. Wie weg is, is weg — maar de deur staat open.</p>
+  </div>
+
+  <div class="en">
+    <p class="prose">Month 11 is not a spreadsheet detail — it's a real 30-minute call with a goal and a prep summary. The Account Manager auto-receives a task with the numbers: package, MRR, lifetime value, content shipped, NPS history, GEO score trend. With that, they run the call from information, not from habit. The three goals are in priority order: renew first, upsell to a higher tier second, ask for one referral name third. If the second or third aren't achievable, that's not a failed call — renewing alone is more than good enough.</p>
+
+    <p class="prose">When a client says "I want to stop", we respond the same day. No more defensive script — that chance is past, that's Stage 7b's job. What we do is confirm cancel terms in writing: notice period (gap G10 — proposed: end of current paid month), data export available, domain transfer policy. We start a 30-day grace period during which the site stays live, content publishing pauses, and the domain transfer (if requested) is initiated on day 1.</p>
+
+    <p class="prose">On day 30 the site goes offline and is replaced with a simple parking page ("This site is no longer maintained"). Portal access ends and a CMS export is emailed to the client. On day 60 everything is permanently archived per GDPR retention (gap G11 — define exactly per data type).</p>
+
+    <p class="prose">The <strong>domain transfer policy</strong> is a small detail with big symbolic value. We registered the domain in their name, and when the client leaves we hand it over — free of charge, within 14 days of cancellation. We only block in case of unpaid balance. After 90 days post-cancel with no request, we release the domain. That stance sometimes costs us a domain but earns goodwill that pays off in word-of-mouth in the market.</p>
+
+    <p class="prose">Finally, a <strong>win-back</strong> loop: 30 days post-cancel the Account Manager sends a no-strings check-in (no pitch). At +90 days an offer follows ("come back for half setup fee"). At +180 days the former client moves to a nurture list with no further outreach. Whoever's gone is gone — but the door stays open.</p>
+  </div>
+
+  <div class="stage-block renewal">
+    <div class="meta">
+      <div class="k"><span class="nl">Eigenaar</span><span class="en">Owner</span></div><div>Account Manager</div>
+      <div class="k"><span class="nl">Trigger</span><span class="en">Trigger</span></div><div><span class="nl">M11 review-venster OF opzegsignaal (verzoek / 2× oranje→rood / 3× mislukte betaling)</span><span class="en">M11 review window OR cancel signal (request / 2× amber→red / 3× failed payment)</span></div>
+    </div>
+    <div class="fail">
+      <strong><span class="nl">Foutpaden:</span><span class="en">Fail-paths:</span></strong>
+      <span class="nl"> geschil over restitutie → alleen volgens contractvoorwaarden. Pauze-verzoek → behandel als downgrade (proratie + wisseling per volgende factuur), niet als opzegging.</span>
+      <span class="en"> refund disputed → contract terms only. Pause request → handle as downgrade (prorated + switch on next billing cycle), not as cancel.</span>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============================== RACI & TOOLING & GAPS ============================== -->
+<section><div class="container">
+  <h2><span class="nl">RACI per fase — wie doet wat</span><span class="en">RACI by stage — who does what</span></h2>
+  <p class="nl prose">RACI is een eenvoudige conventie: <strong>R</strong>esponsible doet het werk, <strong>A</strong>ccountable tekent erop, <strong>C</strong>onsulted wordt geraadpleegd, <strong>I</strong>nformed wordt op de hoogte gehouden. In een team van vier partners is het verleidelijk om dit los te laten — iedereen doet alles — maar juist wanneer we groeien wordt deze tabel het verschil tussen helder werk en chaos.</p>
+  <p class="en prose">RACI is a simple convention: <strong>R</strong>esponsible does the work, <strong>A</strong>ccountable signs off, <strong>C</strong>onsulted is asked, <strong>I</strong>nformed is kept in the loop. In a four-partner team it's tempting to skip this — everyone does everything — but as we grow this table becomes the difference between clear work and chaos.</p>
+
+  <table>
+    <thead><tr>
+      <th><span class="nl">Fase</span><span class="en">Stage</span></th>
+      <th><span class="nl">Systeem</span><span class="en">System</span></th>
+      <th><span class="nl">Beller</span><span class="en">Caller</span></th>
+      <th>Project Lead</th>
+      <th>Account Mgr</th>
+      <th>Tier Ops</th>
+      <th><span class="nl">Alle partners</span><span class="en">All partners</span></th>
+    </tr></thead>
+    <tbody>
+      <tr><td>1 <span class="nl">Acquisitie</span><span class="en">Acquisition</span></td><td>R</td><td>I</td><td>I</td><td>I</td><td>—</td><td>A</td></tr>
+      <tr><td>2 Outreach</td><td>C</td><td>R, A</td><td>—</td><td>—</td><td>—</td><td>I</td></tr>
+      <tr><td>3 Demo</td><td>R</td><td>A</td><td>I</td><td>—</td><td>—</td><td>—</td></tr>
+      <tr><td>4 <span class="nl">Sluiten</span><span class="en">Close</span></td><td>C</td><td>R, A</td><td>I</td><td>—</td><td>—</td><td>I</td></tr>
+      <tr><td>5 Onboarding</td><td>C</td><td>I</td><td>R, A</td><td>—</td><td>—</td><td>I</td></tr>
+      <tr><td>6 <span class="nl">Akkoord & live</span><span class="en">Approval & go-live</span></td><td>R</td><td>—</td><td>A</td><td>I</td><td>—</td><td>I</td></tr>
+      <tr><td>7a <span class="nl">Service</span><span class="en">Service</span></td><td>R</td><td>—</td><td>C</td><td>I</td><td>R, A</td><td>I</td></tr>
+      <tr><td>7b <span class="nl">Klantbeheer</span><span class="en">Client Care</span></td><td>C</td><td>—</td><td>I</td><td>R, A</td><td>I</td><td>I</td></tr>
+      <tr><td>8 <span class="nl">Verlenging / Opzegging</span><span class="en">Renewal / Churn</span></td><td>I</td><td>—</td><td>I</td><td>R, A</td><td>I</td><td>C</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section><div class="container">
+  <h2><span class="nl">Tooling — welk systeem doet welke stap</span><span class="en">Tooling — which system does which step</span></h2>
+  <p class="nl prose">Een snel referentieoverzicht voor wanneer iets stuk gaat en je wil weten waar je moet kijken. De meeste codepaden bestaan al; de blokker-systemen staan in het gat-register hieronder.</p>
+  <p class="en prose">A quick reference for when something breaks and you need to know where to look. Most code paths exist already; the blocker systems are in the gap register below.</p>
+  <table>
+    <thead><tr><th><span class="nl">Stap</span><span class="en">Step</span></th><th>Tool</th></tr></thead>
+    <tbody>
+      <tr><td><span class="nl">KvK-poll</span><span class="en">KvK polling</span></td><td><code>packages/core/src/kvk/daily-poll.ts</code> (Vercel cron)</td></tr>
+      <tr><td><span class="nl">Lead-verrijking</span><span class="en">Lead enrichment</span></td><td>Google Maps client + Apify fallback</td></tr>
+      <tr><td><span class="nl">Lead-scoring + status FSM</span><span class="en">Lead scoring + status FSM</span></td><td><code>packages/core/src/db/lead-status.ts</code></td></tr>
+      <tr><td><span class="nl">Bellerswachtrij + script</span><span class="en">Caller queue + script</span></td><td>Admin app <code>/leads</code> (Next.js)</td></tr>
+      <tr><td><span class="nl">Demo-generatie</span><span class="en">Demo generation</span></td><td>website-builder agent (Claude Sonnet)</td></tr>
+      <tr><td><span class="nl">Demo-URL hosting</span><span class="en">Demo URL hosting</span></td><td><code>[slug].jouwwebsite.nl/demo/[token]</code> (48u <span class="nl">expiry</span><span class="en">expiry</span>)</td></tr>
+      <tr><td><span class="nl">Betaallink</span><span class="en">Payment link</span></td><td><strong>Stripe</strong> <span class="nl">(Phase 22 — gat G12)</span><span class="en">(Phase 22 — gap G12)</span></td></tr>
+      <tr><td><span class="nl">E-handtekening</span><span class="en">E-signature</span></td><td><strong>Dropbox Sign of DocuSign</strong> (gap G2)</td></tr>
+      <tr><td><span class="nl">Lead → klant conversie</span><span class="en">Lead → client convert</span></td><td><code>apps/admin/app/api/directus/clients/convert/route.ts</code></td></tr>
+      <tr><td><span class="nl">Onboarding-checklist</span><span class="en">Onboarding checklist</span></td><td><span class="nl">12 taken auto-spawn</span><span class="en">12 tasks auto-spawn</span></td></tr>
+      <tr><td><span class="nl">Intake-formulier</span><span class="en">Intake form</span></td><td>TBD — Tally / in-app (gap G3)</td></tr>
+      <tr><td><span class="nl">Domeinregistratie</span><span class="en">Domain registration</span></td><td>TransIP API</td></tr>
+      <tr><td><span class="nl">Site-build + content</span><span class="en">Site build + content</span></td><td>website-builder agent + Directus + Astro</td></tr>
+      <tr><td><span class="nl">Live-gang (DNS + deploy)</span><span class="en">Go-live (DNS + deploy)</span></td><td>TransIP + Cloudflare Pages + wrangler</td></tr>
+      <tr><td><span class="nl">Klantenportal</span><span class="en">Customer portal</span></td><td><strong>Phase 27</strong> (gap G13)</td></tr>
+      <tr><td><span class="nl">Health score</span><span class="en">Health score</span></td><td><span class="nl">Nieuw veld op <code>clients</code> tabel</span><span class="en">New field on <code>clients</code> table</span></td></tr>
+      <tr><td><span class="nl">Commissie-tracking</span><span class="en">Commission tracking</span></td><td><span class="nl">Nieuw <code>referrals</code> + payout-ledger</span><span class="en">New <code>referrals</code> + payouts ledger</span></td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section><div class="container">
+  <h2><span class="nl">Gat-register — wat moet bestaan voordat dit playbook helemaal werkt</span><span class="en">Gap register — what must exist before this playbook fully works</span></h2>
+  <p class="nl prose">Vijftien items, waarvan acht echte blokkers (rood) en zeven zacht (oranje). Geen van de blokkers vereist een herarchitectuur — het zijn allemaal gaten die we al wisten dat ze er waren, en die nu een eigenaar en een week-nummer krijgen. Het kritieke pad is: G1, G2, G3, G6, G7, G10, G12, G13. Als deze acht zijn dichtgemaakt, kunnen we het playbook van begin tot eind draaien.</p>
+  <p class="en prose">Fifteen items, of which eight are real blockers (red) and seven are soft (amber). None of the blockers require re-architecture — they are all gaps we already knew existed, that now get an owner and a week number. The critical path is: G1, G2, G3, G6, G7, G10, G12, G13. Once these eight are closed, we can run the playbook end-to-end.</p>
+
+  <table>
+    <thead><tr>
+      <th>ID</th>
+      <th><span class="nl">Gat</span><span class="en">Gap</span></th>
+      <th><span class="nl">Ernst</span><span class="en">Severity</span></th>
+      <th><span class="nl">Eigenaar</span><span class="en">Owner</span></th>
+      <th><span class="nl">Volgorde</span><span class="en">Sequencing</span></th>
+    </tr></thead>
+    <tbody>
+      <tr><td>G1</td><td><span class="nl">Demo-gen P95 &lt;60s — meten & optimaliseren</span><span class="en">Demo gen P95 &lt;60s — measure & optimize</span></td><td><span class="pill blocker">blocker</span></td><td>Tech</td><td>W1–2</td></tr>
+      <tr><td>G2</td><td><span class="nl">E-handtekening tool kiezen + integreren</span><span class="en">E-signature tool pick + integration</span></td><td><span class="pill blocker">blocker</span></td><td>Ops</td><td>W1–2</td></tr>
+      <tr><td>G3</td><td><span class="nl">Intake-vragenlijst (15 vragen + formulier)</span><span class="en">Intake questionnaire (15 q + form)</span></td><td><span class="pill blocker">blocker</span></td><td>AM</td><td>W1–2</td></tr>
+      <tr><td>G4</td><td><span class="nl">Fotograaf / stock-fallback</span><span class="en">Photographer / stock fallback</span></td><td><span class="pill soft">soft</span></td><td>AM</td><td>W2</td></tr>
+      <tr><td>G5</td><td><span class="nl">Herzieningsronde-addendum (wijzigingstoeslag)</span><span class="en">Revision-round addendum (change fee)</span></td><td><span class="pill soft">soft</span></td><td>Ops</td><td>W1</td></tr>
+      <tr><td>G6</td><td><span class="nl">"Stilte-is-akkoord" contractclausule (jurist)</span><span class="en">"Deemed-approved" contract clause (lawyer)</span></td><td><span class="pill blocker">blocker</span></td><td>Legal</td><td>W1–3</td></tr>
+      <tr><td>G7</td><td><span class="nl">Restitutiebeleid (pre-/post-betaling/publicatie)</span><span class="en">Refund policy (pre-/post-paid/published)</span></td><td><span class="pill blocker">blocker</span></td><td>Legal+Ops</td><td>W1</td></tr>
+      <tr><td>G8</td><td><span class="nl">SLA-kredietbeleid bij gemiste levering</span><span class="en">SLA credit policy on missed deliverables</span></td><td><span class="pill soft">soft</span></td><td>Ops</td><td>W2</td></tr>
+      <tr><td>G9</td><td><span class="nl">Pauze-maand vs opzegging mechaniek</span><span class="en">Pause-month vs cancel mechanics</span></td><td><span class="pill soft">soft</span></td><td>Ops</td><td>W3</td></tr>
+      <tr><td>G10</td><td><span class="nl">Opzegtermijn exact</span><span class="en">Cancel notice period exact</span></td><td><span class="pill blocker">blocker</span></td><td>Legal+Ops</td><td>W1</td></tr>
+      <tr><td>G11</td><td><span class="nl">GDPR-bewaartermijn per datatype</span><span class="en">GDPR retention by data type</span></td><td><span class="pill blocker">blocker</span></td><td>Legal</td><td>W1–3</td></tr>
+      <tr><td>G12</td><td><span class="nl">Stripe Phase 22 (checkout + recurring)</span><span class="en">Stripe Phase 22 (checkout + recurring)</span></td><td><span class="pill blocker">blocker</span></td><td>Tech</td><td>W2–4</td></tr>
+      <tr><td>G13</td><td><span class="nl">Klantenportal Phase 27 (akkoord + activiteit + referral)</span><span class="en">Customer portal Phase 27 (approval + activity + refer)</span></td><td><span class="pill blocker">blocker</span></td><td>Tech</td><td>W4–6</td></tr>
+      <tr><td>G14</td><td><span class="nl">E-mail outreach juridische goedkeuring (NL)</span><span class="en">Email outreach legal sign-off (Dutch)</span></td><td><span class="pill soft">extern</span></td><td>Legal</td><td>—</td></tr>
+      <tr><td>G15</td><td><span class="nl">"Wordt niet meer onderhouden"-parkeerpagina</span><span class="en">"No longer maintained" parking page</span></td><td><span class="pill soft">soft</span></td><td>Tech</td><td>W5</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<!-- ============================== COMMISSION ============================== -->
+<section><div class="container">
+  <h2><span class="nl">Commissie & referral-economie</span><span class="en">Commission & referral economics</span></h2>
+
+  <div class="nl">
+    <p class="prose">Referrals zijn ons hoogste-conversie-kanaal en ze verdienen een transparante, eenvoudige beloning. We hebben bewust niet gekozen voor een recurring-percentage van MRR, ook al zou dat in theorie meer motivatie geven — de boekhoudkundige complexiteit en de clawback-discussies bij vroege opzegging zouden niet opwegen tegen het effect. In plaats daarvan: <strong>één bedrag, één keer, snel betaald</strong>.</p>
+
+    <ul class="tight">
+      <li><strong>Bonus:</strong> €75 cash, betaald 30 dagen nadat de setup-fee is binnen.</li>
+      <li><strong>Klant-referrer alternatief:</strong> €100 in account-tegoed (~2 maanden gratis Essential).</li>
+      <li><strong>Geldigheid:</strong> alleen <code>customer_referral</code> en <code>partner_referral</code> source-types. KvK / Maps / inbound = geen commissie.</li>
+      <li><strong>Clawback:</strong> klant zegt op binnen 30 dagen na live-gang → bonus vervalt.</li>
+      <li><strong>Attributie:</strong> één referrer per lead. Eerst-geschreven wint. Conflicten gelogd voor partner-review.</li>
+      <li><strong>Boekhouding:</strong> maandelijkse SEPA-batch. Nieuwe <code>referral_payouts</code> ledger-tabel. Iedere rij → factuur van referrer (1099-equivalent voor partner-referrers; tegoed-boeking voor klant-referrers).</li>
+      <li><strong>Communicatie:</strong> klantenportal toont referral-link + verdiend-tegoed-saldo. Aparte partnerdashboard volgt later.</li>
+    </ul>
+  </div>
+
+  <div class="en">
+    <p class="prose">Referrals are our highest-conversion channel and they deserve a transparent, simple reward. We deliberately did not choose a recurring percentage of MRR, even though that would in theory provide more motivation — the bookkeeping complexity and the clawback discussions on early cancel would not outweigh the effect. Instead: <strong>one amount, one time, paid fast</strong>.</p>
+
+    <ul class="tight">
+      <li><strong>Bonus:</strong> €75 cash, paid 30 days after setup fee clears.</li>
+      <li><strong>Customer-referrer alternative:</strong> €100 in account credit (~2 months free Essential).</li>
+      <li><strong>Eligibility:</strong> only <code>customer_referral</code> and <code>partner_referral</code> source types. KvK / Maps / inbound = no commission.</li>
+      <li><strong>Clawback:</strong> customer cancels within 30 days of go-live → bonus forfeited.</li>
+      <li><strong>Attribution:</strong> one referrer per lead. First-write wins. Conflicts logged for partner review.</li>
+      <li><strong>Accounting:</strong> monthly SEPA batch. New <code>referral_payouts</code> ledger table. Each row → invoice from referrer (1099-equivalent for partner referrers; credit entry for customer referrers).</li>
+      <li><strong>Communication:</strong> customer portal shows referral link + earned-credit balance. Separate partner dashboard later.</li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- ============================== CHECKLIST ============================== -->
+<section><div class="container">
+  <h2><span class="nl">Eerste partner-bijeenkomst — actiechecklist</span><span class="en">First partner meeting — action checklist</span></h2>
+  <p class="nl prose">Acht concrete acties om in de eerste paar weken op te pakken. Iedere actie heeft een voorgestelde eigenaar; pas aan op basis van wie wat het beste kan doen.</p>
+  <p class="en prose">Eight concrete actions to pick up in the first few weeks. Each action has a proposed owner; adjust based on who can best do what.</p>
+  <ul class="tight nl">
+    <li>☐ <strong>G1</strong> — tech-partner instrumenteert demo-gen-latency (eerst meten, dan optimaliseren)</li>
+    <li>☐ <strong>G2</strong> — kies e-sign-leverancier — Dropbox Sign aanbevolen (goedkoper, eenvoudiger dan DocuSign)</li>
+    <li>☐ <strong>G3</strong> — Account Manager schrijft de 15-vragen intake-vragenlijst; review week 2</li>
+    <li>☐ <strong>G6 + G7 + G10 + G11</strong> — bundel als één juridische opdracht; budget 3 weken voor de cyclus</li>
+    <li>☐ <strong>G12</strong> — Stripe Phase 22 unfreeze-datum en eigenaar bevestigen</li>
+    <li>☐ <strong>G13</strong> — scope MVP klantenportal (akkoordformulier + activity log + referral-link) — analytics voor later</li>
+    <li>☐ Bevestig <strong>Account Manager</strong>-toewijzing onder de partners — single point of contact eerste ~50 klanten</li>
+    <li>☐ Bevestig referral-commissiemodel (€75 cash / €100 tegoed) en zet in partnerovereenkomst-template</li>
+  </ul>
+  <ul class="tight en">
+    <li>☐ <strong>G1</strong> — tech partner instruments demo gen latency (measure first, optimize after)</li>
+    <li>☐ <strong>G2</strong> — pick e-sign vendor — Dropbox Sign recommended (cheaper, simpler than DocuSign)</li>
+    <li>☐ <strong>G3</strong> — Account Manager drafts the 15-question intake; review at week 2</li>
+    <li>☐ <strong>G6 + G7 + G10 + G11</strong> — bundle as a single legal counsel brief; budget 3 weeks for the cycle</li>
+    <li>☐ <strong>G12</strong> — confirm Stripe Phase 22 unfreeze date and owner</li>
+    <li>☐ <strong>G13</strong> — scope MVP customer portal (approval form + activity log + refer-a-peer) — defer analytics</li>
+    <li>☐ Confirm <strong>Account Manager</strong> assignment among partners — single point of contact first ~50 customers</li>
+    <li>☐ Confirm referral commission model (€75 cash / €100 credit) and write into partner agreement template</li>
+  </ul>
+</div></section>
+
+<!-- ============================== NAMES ============================== -->
+<section><div class="container">
+  <h2><span class="nl">Bedrijfsnaam — kandidaten</span><span class="en">Business name — candidates</span></h2>
+  <p class="nl prose">"Website Factory" werkt als werknaam, maar is té letterlijk en blokkeert toekomstige pivots. Hieronder een geselecteerd lijstje kandidaten dat we hebben verkend. Criteria: (a) zegt geen "website", (b) overleeft een eventuele pivot naar advertenties, GEO, CRM of iets anders, (c) uitspreekbaar in NL én EN, (d) waarschijnlijk een verkrijgbaar domein (.nl, .com of .ai). De volledige rationale per naam staat in de eenvoudige versie van dit document.</p>
+  <p class="en prose">"Website Factory" works as a working name but is too literal and blocks future pivots. Below is a curated shortlist of candidates we explored. Criteria: (a) doesn't say "website", (b) survives any pivot to ads, GEO, CRM, or something else, (c) pronounceable in NL and EN, (d) likely an obtainable domain (.nl, .com, or .ai). Full rationale per name lives in the simple version of this document.</p>
+
+  <h3><span class="nl">Top 5 kandidaten</span><span class="en">Top 5 candidates</span></h3>
+  <table>
+    <thead><tr>
+      <th><span class="nl">Naam</span><span class="en">Name</span></th>
+      <th><span class="nl">Type</span><span class="en">Type</span></th>
+      <th><span class="nl">Kerngedachte</span><span class="en">Core idea</span></th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Praesto</strong></td>
+        <td><span class="nl">Latijn</span><span class="en">Latin</span></td>
+        <td><span class="nl">"Klaar, beschikbaar, bij de hand" — het is af voordat de klant erom vraagt. Pivot-bestendig, B2B-geloofwaardig, internationaal.</span><span class="en">"Ready, available, at hand" — it's done before the customer asks. Pivot-proof, B2B-credible, international.</span></td>
+      </tr>
+      <tr>
+        <td><strong>Aanleiding</strong></td>
+        <td><span class="nl">Nederlands</span><span class="en">Dutch</span></td>
+        <td><span class="nl">Iedere lead is letterlijk een "aanleiding". Sterk Nederlands merkgevoel, .nl vrijwel zeker beschikbaar. Caveat: ondoorzichtig voor internationale uitbreiding.</span><span class="en">Every lead is literally an "aanleiding" (occasion). Strong Dutch brand feel, .nl almost certainly free. Caveat: opaque for international expansion.</span></td>
+      </tr>
+      <tr>
+        <td><strong>Vantling</strong></td>
+        <td><span class="nl">Verzonnen</span><span class="en">Invented</span></td>
+        <td><span class="nl">"Vantage" + "-ling" — kleine nieuwe bedrijven krijgen een voordeel. Verzonnen woord, .com hoogstwaarschijnlijk vrij, modern startup-gevoel.</span><span class="en">"Vantage" + "-ling" — small new businesses given an advantage. Invented, .com very likely free, modern startup feel.</span></td>
+      </tr>
+      <tr>
+        <td><strong>Reede</strong></td>
+        <td><span class="nl">Oud-Nederlands</span><span class="en">Old Dutch</span></td>
+        <td><span class="nl">Ankerplaats waar schepen wachten op lossing — metafoor voor leads die wachten om bediend te worden. Uitspreekbaar in beide talen.</span><span class="en">Harbor where ships wait to be unloaded — metaphor for leads waiting to be served. Pronounceable in both languages.</span></td>
+      </tr>
+      <tr>
+        <td><strong>Loods</strong></td>
+        <td><span class="nl">Nederlands</span><span class="en">Dutch</span></td>
+        <td><span class="nl">Dubbele betekenis: werkplaats/opslag én iemand die schepen veilig binnenloodst. Beide passen perfect.</span><span class="en">Double meaning: warehouse/workshop AND a pilot guiding ships safely. Both fit perfectly.</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3><span class="nl">Verdere overwegingen</span><span class="en">Also considered</span></h3>
+  <table>
+    <thead><tr>
+      <th><span class="nl">Naam</span><span class="en">Name</span></th>
+      <th><span class="nl">Type</span><span class="en">Type</span></th>
+      <th><span class="nl">Kerngedachte</span><span class="en">Core idea</span></th>
+    </tr></thead>
+    <tbody>
+      <tr><td><strong>Foregone</strong></td><td>EN</td><td><span class="nl">"Foregone conclusion" — uitgemaakte zaak, we hebben de site al af.</span><span class="en">"Foregone conclusion" — settled matter, we already built the site.</span></td></tr>
+      <tr><td><strong>Onset</strong></td><td>EN</td><td><span class="nl">"Het begin van iets" — wij vangen het startmoment van een nieuw bedrijf.</span><span class="en">"The beginning of something" — we catch the moment a new business starts.</span></td></tr>
+      <tr><td><strong>Liminal</strong></td><td>EN</td><td><span class="nl">"De drempel tussen twee werelden" — offline naar online. Pivot-bestendig.</span><span class="en">"The threshold between two worlds" — offline to online. Pivot-proof.</span></td></tr>
+      <tr><td><strong>Steiger</strong></td><td>NL</td><td><span class="nl">Bouwsteiger (vakman) én aanlegplek voor schepen. Mooie dubbele betekenis.</span><span class="en">Scaffolding (tradesperson) AND pier for ships. Nice double meaning.</span></td></tr>
+      <tr><td><strong>Drempel</strong></td><td>NL</td><td><span class="nl">"Threshold" — we helpen de klant erover heen. Sterke metafoor.</span><span class="en">"Threshold" — we help the client cross. Strong metaphor.</span></td></tr>
+      <tr><td><strong>Praefab</strong></td><td><span class="nl">Verzonnen</span><span class="en">Invented</span></td><td><span class="nl">"Praesto" + "fabricate" — geprefabriceerd voor jou. Trades-vriendelijke ondertoon.</span><span class="en">"Praesto" + "fabricate" — prefabricated for you. Trades-friendly undertone.</span></td></tr>
+      <tr><td><strong>Bureau Vier</strong></td><td><span class="nl">Merkhuis</span><span class="en">Brand house</span></td><td><span class="nl">Klinkt als serieus NL bureau. Zegt niets → maximaal pivot-bestendig. Verwijst subtiel naar 4 partners.</span><span class="en">Sounds like a serious Dutch agency. Says nothing → max pivot-proof. Subtly references 4 partners.</span></td></tr>
+      <tr><td><strong>Werkbank</strong></td><td>NL</td><td><span class="nl">"Workbench" — waar de vakman werk doet. Ambachtelijk gevoel.</span><span class="en">"Workbench" — where the tradesperson works. Craft feeling.</span></td></tr>
+      <tr><td><strong>Numa</strong></td><td><span class="nl">Verzonnen</span><span class="en">Invented</span></td><td><span class="nl">Kort, Latijns klinkend, makkelijk uitspreekbaar in elke taal. Blanco canvas. Risico: te leeg.</span><span class="en">Short, Latin-sounding, easy in any language. Blank canvas. Risk: too empty.</span></td></tr>
+      <tr><td><strong>Vroeg</strong></td><td>NL</td><td><span class="nl">"Early" — onze hele propositie in één woord. Werkt minder goed in EN.</span><span class="en">"Early" — our whole proposition in one word. Works less well in EN.</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout nl"><strong>Aanbeveling:</strong> als we morgen moesten kiezen, zou mijn voorkeur uitgaan naar <strong>Praesto</strong> (internationale ambitie, pivot-bestendig) of <strong>Reede</strong> (Nederlandse roots, prachtige metafoor). Validatiestappen: domein-beschikbaarheid (.nl, .com, .ai), social handles (Instagram/LinkedIn/X), en een korte trademark-check bij het Benelux Merkenbureau.</div>
+  <div class="callout en"><strong>Recommendation:</strong> if we had to choose tomorrow, my preference would be <strong>Praesto</strong> (international ambition, pivot-proof) or <strong>Reede</strong> (Dutch roots, beautiful metaphor). Validation steps: domain availability (.nl, .com, .ai), social handles (Instagram/LinkedIn/X), and a brief trademark check at the Benelux Office for Intellectual Property.</div>
+</div></section>
+
+<footer>
+  <div class="container">
+    <span class="nl">Bron: <code>webfac-vault/knowledge/concepts/customer-journey-playbook.md</code> · Eigenaar: Account Manager</span>
+    <span class="en">Source: <code>webfac-vault/knowledge/concepts/customer-journey-playbook.md</code> · Owner: Account Manager</span>
+    <span>5-5-2026</span>
+  </div>
+</footer>
+
+<script>
+  function setLang(lang) {
+    document.body.setAttribute('lang-mode', lang);
+    document.getElementById('btn-nl').classList.toggle('active', lang === 'nl');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.documentElement.setAttribute('lang', lang);
+  }
+
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'dark',
+    themeVariables: {
+      fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+      fontSize: '13px',
+      darkMode: true,
+      background: '#12151c',
+      primaryColor: '#1d2b4f',
+      primaryTextColor: '#dbe7ff',
+      primaryBorderColor: '#4a86ff',
+      lineColor: '#525a6d'
+    },
+    flowchart: { curve: 'basis', padding: 16, useMaxWidth: true }
+  });
+</script>
+
+</body>
+</html>

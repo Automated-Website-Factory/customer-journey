@@ -1,0 +1,740 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Klantreis (eenvoudig) — Website Factory</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+  :root {
+    --bg: #0b0d12;
+    --panel: #12151c;
+    --panel-2: #181c25;
+    --border: #232836;
+    --text: #e7eaf2;
+    --muted: #9aa3b6;
+    --accent: #7c9cff;
+    --acquisition: #4a86ff;
+    --conversion: #22c55e;
+    --delivery: #f59e0b;
+    --service: #a78bfa;
+    --renewal: #f43f5e;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    font-size: 16px; line-height: 1.65;
+  }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+  header {
+    padding: 36px 0 22px;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, #161a24 0%, #0b0d12 100%);
+  }
+  header .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; flex-wrap: wrap; }
+  header h1 { margin: 0 0 6px; font-size: 26px; font-weight: 600; letter-spacing: -0.01em; }
+  header p.sub { margin: 0; color: var(--muted); font-size: 14px; }
+  header a.link {
+    display: inline-block; margin-top: 10px; color: var(--accent);
+    text-decoration: none; font-size: 13px; border-bottom: 1px dashed var(--accent);
+    padding-bottom: 1px;
+  }
+  .lang-toggle {
+    display: inline-flex; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; overflow: hidden; font-size: 13px;
+  }
+  .lang-toggle button {
+    background: transparent; border: none; color: var(--muted);
+    padding: 8px 14px; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 500;
+  }
+  .lang-toggle button.active { background: var(--accent); color: #0b0d12; }
+
+  section { padding: 30px 0; border-bottom: 1px solid var(--border); }
+  section:last-of-type { border-bottom: none; }
+  h2 { margin: 0 0 14px; font-size: 22px; font-weight: 600; letter-spacing: -0.005em; }
+  h3 { margin: 18px 0 6px; font-size: 17px; font-weight: 600; }
+
+  p { margin: 12px 0; }
+  p.lede { font-size: 17px; color: var(--text); }
+
+  .journey {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 8px 22px;
+    margin: 24px 0;
+  }
+  .journey .num {
+    grid-column: 1;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--muted);
+    align-self: start;
+  }
+  .journey.acquisition .num { border-left-color: var(--acquisition); }
+  .journey.conversion .num { border-left-color: var(--conversion); }
+  .journey.delivery .num { border-left-color: var(--delivery); }
+  .journey.service .num { border-left-color: var(--service); }
+  .journey.renewal .num { border-left-color: var(--renewal); }
+
+  .journey .body {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+  }
+  .journey .body h4 {
+    margin: 0 0 6px; font-size: 16px; font-weight: 600;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .journey .body h4 .tag {
+    background: var(--panel-2); color: var(--muted);
+    border-radius: 4px; padding: 1px 8px;
+    font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .journey .body p { margin: 4px 0; font-size: 14.5px; }
+  .journey .body p.takeaway {
+    margin-top: 8px; padding: 8px 10px;
+    background: rgba(124,156,255,0.08);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 4px 4px 0;
+    font-size: 13.5px; color: var(--text);
+  }
+  .journey .body p.takeaway strong { color: var(--accent); }
+
+  .mermaid-wrap {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 18px 0;
+    overflow: auto;
+  }
+
+  table {
+    width: 100%; border-collapse: collapse;
+    background: var(--panel); border-radius: 10px; overflow: hidden;
+    margin: 14px 0; font-size: 14px;
+  }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--panel-2); color: var(--muted); font-weight: 500; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+  tr:last-child td { border-bottom: none; }
+  td code, p code { background: var(--panel-2); padding: 1px 6px; border-radius: 4px; font-size: 12.5px; }
+
+  .glossary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .glossary .item {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: 8px; padding: 14px 16px;
+  }
+  .glossary .item .term {
+    font-weight: 600; color: var(--accent); font-size: 14px;
+    display: block; margin-bottom: 4px;
+  }
+  .glossary .item .def {
+    font-size: 13.5px; color: var(--muted); margin: 0;
+  }
+  @media (max-width: 720px) {
+    .glossary { grid-template-columns: 1fr; }
+    .journey { grid-template-columns: 1fr; }
+    .journey .num { width: max-content; }
+  }
+
+  .name-table .why {
+    color: var(--muted); font-size: 13.5px;
+  }
+  .name-table .name {
+    font-weight: 600; color: var(--text); font-size: 15px;
+    white-space: nowrap;
+  }
+  .name-table .cat {
+    color: var(--muted); font-size: 12px;
+    text-transform: uppercase; letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  /* language visibility */
+  [lang-mode="nl"] .en { display: none; }
+  [lang-mode="en"] .nl { display: none; }
+
+  footer {
+    padding: 24px 0; color: var(--muted); font-size: 13px;
+    border-top: 1px solid var(--border); background: var(--panel);
+  }
+  footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @media print {
+    body { background: white; color: black; }
+    section, .journey .body, .journey .num, .mermaid-wrap, table, footer, header, .glossary .item {
+      background: white !important; color: black !important; border-color: #ccc !important;
+    }
+    .lang-toggle { display: none; }
+    .journey, table, .glossary .item { break-inside: avoid; }
+  }
+</style>
+</head>
+<body lang-mode="nl">
+
+<header>
+  <div class="container">
+    <div class="top">
+      <div>
+        <h1>
+          <span class="nl">De Klantreis — eenvoudige uitleg</span>
+          <span class="en">The Customer Journey — simple explanation</span>
+        </h1>
+        <p class="sub">
+          <span class="nl">Hoe een vakman bij ons klant wordt. Leestijd: 7 minuten.</span>
+          <span class="en">How a tradesperson becomes our customer. Reading time: 7 minutes.</span>
+        </p>
+        <a class="link" href="detailed.html">
+          <span class="nl">→ Uitgebreide versie met alle details</span>
+          <span class="en">→ Detailed version with all the specifics</span>
+        </a>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button id="btn-nl" class="active" onclick="setLang('nl')">Nederlands</button>
+        <button id="btn-en" onclick="setLang('en')">English</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ========== INTRO ========== -->
+<section><div class="container">
+  <h2><span class="nl">De reis in één alinea</span><span class="en">The journey in one paragraph</span></h2>
+  <p class="lede nl">We vinden iedere dag automatisch nieuwe Nederlandse vakmannen die zich net hebben ingeschreven bij de KvK. We bellen ze binnen 24 uur, en terwijl we praten bouwen we live een complete demowebsite voor hun bedrijf. Als ze enthousiast zijn, sturen we direct na het gesprek een betaallink en een contract — pas wanneer beide rond zijn beginnen we met het echte werk. Daarna doen we een intake-gesprek, registreren hun domeinnaam, bouwen hun definitieve website, zetten 'm live, en blijven daarna iedere maand content publiceren én contact met ze houden. Een jaar later voeren we een verlengingsgesprek. Acht fases, één rechte lijn.</p>
+  <p class="lede en">Every day we automatically find new Dutch tradespeople who just registered at the Chamber of Commerce. We call them within 24 hours, and while we talk we build a complete demo website for their business — live, on the call. If they're enthusiastic, right after the call we send a payment link and a contract — only once both are done do we start real work. Then we run an intake call, register their domain, build their final website, take it live, and from there we publish content every month and stay in touch. A year later we have a renewal conversation. Eight stages, one straight line.</p>
+</div></section>
+
+<!-- ========== SIMPLE FLOWCHART ========== -->
+<section><div class="container">
+  <h2><span class="nl">De reis in één plaatje</span><span class="en">The journey in one picture</span></h2>
+  <p class="nl">Dit is wat de klant meemaakt, in volgorde — van het eerste signaal tot een jaar later.</p>
+  <p class="en">This is what the customer experiences, in order — from the first signal to a year later.</p>
+
+  <div class="mermaid-wrap">
+    <div class="mermaid nl" id="diagram-nl">
+flowchart LR
+  classDef acquisition fill:#1d2b4f,stroke:#4a86ff,color:#dbe7ff
+  classDef conversion  fill:#0f3320,stroke:#22c55e,color:#d1fadf
+  classDef delivery    fill:#3a2710,stroke:#f59e0b,color:#fde7c1
+  classDef service     fill:#2a1f4d,stroke:#a78bfa,color:#e9defd
+  classDef renewal     fill:#3a1320,stroke:#f43f5e,color:#ffd5dd
+
+  A["1. Vinden<br/>KvK / Maps / Referral"]:::acquisition
+  B["2. Bellen<br/>binnen 24 uur"]:::conversion
+  C["3. Demo bouwen<br/>tijdens het gesprek"]:::conversion
+  D["4. Sluiten<br/>betalen + tekenen"]:::conversion
+  E["5. Onboarden<br/>intake + huisstijl"]:::delivery
+  F["6. Goedkeuren<br/>+ live zetten"]:::delivery
+  G["7. Onderhouden<br/>+ klantcontact"]:::service
+  H["8. Verlengen<br/>of opzeggen"]:::renewal
+
+  A --> B --> C --> D --> E --> F --> G --> H
+    </div>
+    <div class="mermaid en" id="diagram-en">
+flowchart LR
+  classDef acquisition fill:#1d2b4f,stroke:#4a86ff,color:#dbe7ff
+  classDef conversion  fill:#0f3320,stroke:#22c55e,color:#d1fadf
+  classDef delivery    fill:#3a2710,stroke:#f59e0b,color:#fde7c1
+  classDef service     fill:#2a1f4d,stroke:#a78bfa,color:#e9defd
+  classDef renewal     fill:#3a1320,stroke:#f43f5e,color:#ffd5dd
+
+  A["1. Find them<br/>KvK / Maps / Referral"]:::acquisition
+  B["2. Call them<br/>within 24 hours"]:::conversion
+  C["3. Build the demo<br/>during the call"]:::conversion
+  D["4. Close<br/>pay + sign"]:::conversion
+  E["5. Onboard<br/>intake + brand"]:::delivery
+  F["6. Approve<br/>+ go live"]:::delivery
+  G["7. Service<br/>+ stay in touch"]:::service
+  H["8. Renew<br/>or cancel"]:::renewal
+
+  A --> B --> C --> D --> E --> F --> G --> H
+    </div>
+  </div>
+
+  <p class="nl"><em>Iedere fase heeft één duidelijk doel. Pas wanneer dat doel is bereikt, gaan we naar de volgende fase. Als het niet lukt, hebben we voor iedere fase een 'plan B' — die staan in de uitgebreide versie.</em></p>
+  <p class="en"><em>Every stage has one clear goal. Only when that goal is reached do we move to the next stage. If it doesn't happen, every stage has a "plan B" — those live in the detailed version.</em></p>
+</div></section>
+
+<!-- ========== 8 PHASES ========== -->
+<section><div class="container">
+  <h2><span class="nl">De acht fases — uitgelegd in gewone taal</span><span class="en">The eight stages — explained in plain language</span></h2>
+
+  <!-- Phase 1 -->
+  <div class="journey acquisition">
+    <div class="num">1</div>
+    <div class="body">
+      <h4><span class="nl">Vinden</span><span class="en">Find them</span> <span class="tag"><span class="nl">Acquisitie</span><span class="en">Acquisition</span></span></h4>
+      <p class="nl">Iedere ochtend vraagt onze software automatisch bij de Kamer van Koophandel op welke nieuwe vakmannen zich gisteren hebben ingeschreven (hoveniers, loodgieters, schilders, enzovoort). We checken of ze al een website hebben — zo niet, dan staan ze klaar voor een belletje. Naast deze automatische bron hebben we vier andere kanalen: Google Maps voor bestaande bedrijven met slechte websites, klant-aanbevelingen, partner-aanbevelingen (zoals accountants), en mensen die ons zelf vinden.</p>
+      <p class="en">Every morning our software automatically asks the Chamber of Commerce which new tradespeople registered yesterday (gardeners, plumbers, painters, and so on). We check whether they already have a website — if not, they're ready for a call. Besides this automatic source we have four other channels: Google Maps for existing businesses with bad websites, customer referrals, partner referrals (like accountants), and people who find us themselves.</p>
+      <p class="takeaway nl"><strong>Doel van deze fase:</strong> elke werkdag een verse lijst leads, gesorteerd op kansrijkheid.</p>
+      <p class="takeaway en"><strong>Goal of this stage:</strong> every working day, a fresh list of leads, sorted by promise.</p>
+    </div>
+  </div>
+
+  <!-- Phase 2 -->
+  <div class="journey conversion">
+    <div class="num">2</div>
+    <div class="body">
+      <h4><span class="nl">Bellen</span><span class="en">Call them</span> <span class="tag"><span class="nl">Eerste contact</span><span class="en">First contact</span></span></h4>
+      <p class="nl">We bellen de prospect binnen 24 uur na inschrijving. Sneller is beter — een vers ingeschreven vakman wordt vandaag óók gebeld door notarissen, boekhouders en verzekeraars; wie eerst belt heeft een groot voordeel. Het gesprek duurt drie minuten: wie we zijn, hoe we hem hebben gevonden (eerlijk: via de KvK), wat we doen, en de hamvraag: <em>"Ik kan nu, terwijl we praten, een werkende demo voor je bouwen. Wil je hem zien?"</em> Bij een ja gaan we door naar fase 3. Bij een nee proberen we het later opnieuw of we nemen afscheid.</p>
+      <p class="en">We call the prospect within 24 hours of registration. Faster is better — a freshly registered tradesperson is being called today by notaries, bookkeepers, insurers; whoever calls first has a big advantage. The call is three minutes: who we are, how we found them (honestly: via the Chamber of Commerce), what we do, and the punch line: <em>"I can build you a working demo right now, while we talk. Want to see it?"</em> A yes moves us to stage 3. A no means we try again later or part ways.</p>
+      <p class="takeaway nl"><strong>Doel van deze fase:</strong> een verbaal "ja, laat maar zien" om de demo te mogen tonen.</p>
+      <p class="takeaway en"><strong>Goal of this stage:</strong> a verbal "yes, show me" to present the demo.</p>
+    </div>
+  </div>
+
+  <!-- Phase 3 -->
+  <div class="journey conversion">
+    <div class="num">3</div>
+    <div class="body">
+      <h4><span class="nl">Demo bouwen tijdens het gesprek</span><span class="en">Build the demo during the call</span> <span class="tag"><span class="nl">Live demo</span><span class="en">Live demo</span></span></h4>
+      <p class="nl">Dit is onze sterkste verkoopzet. Tijdens het telefoongesprek klikt de beller op één knop, en in ongeveer een minuut bouwt onze software een complete demowebsite voor het bedrijf van die vakman: zijn bedrijfsnaam, KvK-nummer, plaats, eventueel zijn Google-reviews, een passende achtergrondfoto. Terwijl het bouwt, vragen we hem twee dingen — de kleur van zijn bus, de naam die hij bovenaan wil — zodat de demo niet generiek voelt maar echt 'van hem'. Aan het eind sturen we de link, en vragen één concrete actie: <em>"Open hem, scroll dertig seconden, en zeg me één ding wat je zou willen veranderen."</em> De link blijft 48 uur werkend — kort genoeg om urgentie te creëren.</p>
+      <p class="en">This is our strongest sales move. During the call the caller clicks one button and in about a minute our software builds a complete demo website for that tradesperson's business: business name, KvK number, town, possibly their Google reviews, a fitting hero image. While it builds, we ask two questions — the colour of their van, the trade name they want at the top — so the demo doesn't feel generic but truly 'theirs'. At the end we send the link and ask one concrete action: <em>"Open it, scroll for thirty seconds, and tell me one thing you'd change."</em> The link stays live for 48 hours — short enough to create urgency.</p>
+      <p class="takeaway nl"><strong>Doel van deze fase:</strong> een zachte ja — "ja, dit zou ik willen hebben".</p>
+      <p class="takeaway en"><strong>Goal of this stage:</strong> a soft yes — "yes, I'd want this".</p>
+    </div>
+  </div>
+
+  <!-- Phase 4 -->
+  <div class="journey conversion">
+    <div class="num">4</div>
+    <div class="body">
+      <h4><span class="nl">Sluiten — betalen én tekenen</span><span class="en">Close — pay AND sign</span> <span class="tag"><span class="nl">Commitment</span><span class="en">Commitment</span></span></h4>
+      <p class="nl">Dit is de belangrijkste regel in het hele playbook: <strong>we beginnen pas met echt werk wanneer twee dingen klaar zijn — de aanbetaling is binnen én het contract is getekend</strong>. Niet één van de twee. Beide. De beller drukt op één knop ("Stuur sluitpakket") en de prospect krijgt direct een mailtje met twee links: een betaallink en een contract om te tekenen. Pas wanneer allebei groen staan, gaat de lead automatisch over naar 'klant' en krijgt onze projectleider een melding om de productie op te starten. Dit voorkomt twee problemen: dat we werk doen voor iemand die nooit betaalt, of dat we wel betaald krijgen maar de klant daarna weken stilvalt.</p>
+      <p class="en">This is the most important rule in the whole playbook: <strong>we only start real work when two things are done — the down payment is in AND the contract is signed</strong>. Not one or the other. Both. The caller presses one button ("Send close pack") and the prospect immediately receives an email with two links: a payment link and a contract to sign. Only when both are green does the lead automatically become a 'client' and our project lead gets an alert to start production. This prevents two problems: doing work for someone who never pays, or getting paid but then having the client go silent for weeks.</p>
+      <p class="takeaway nl"><strong>Doel van deze fase:</strong> betaling én handtekening binnen 5 dagen na het demo-gesprek.</p>
+      <p class="takeaway en"><strong>Goal of this stage:</strong> payment AND signature within 5 days of the demo call.</p>
+    </div>
+  </div>
+
+  <!-- Phase 5 -->
+  <div class="journey delivery">
+    <div class="num">5</div>
+    <div class="body">
+      <h4><span class="nl">Onboarden — alles ophalen om te bouwen</span><span class="en">Onboard — gather everything to build</span> <span class="tag"><span class="nl">Voorbereiding</span><span class="en">Preparation</span></span></h4>
+      <p class="nl">Zodra hij betaald én getekend heeft, plannen we binnen 3 werkdagen een intake-gesprek van een half uur. We stellen vijftien standaardvragen: welke diensten lever je, welk werkgebied, wat zijn je sterke punten, openingstijden, social media, foto's, toon van de teksten, must-haves en must-avoids. Tijdens dat gesprek beslissen we ook: welke domeinnaam hij wil (we registreren 'm voor hem via TransIP), of hij ook een zakelijke e-mail wil, en welke huisstijl-elementen hij heeft (logo, foto's). Daarna heeft de projectleider alles om binnen 7 werkdagen een eerste versie van de website klaar te zetten.</p>
+      <p class="en">Once he has paid and signed, we schedule a 30-minute intake call within 3 working days. We ask fifteen standard questions: services offered, service area, strengths, opening hours, social media, photos, tone of voice, must-haves, must-avoids. During that call we also decide: which domain he wants (we register it for him via TransIP), whether he wants business email too, and what brand elements he has (logo, photos). After that the project lead has everything needed to put a first version of the website online within 7 working days.</p>
+      <p class="takeaway nl"><strong>Doel van deze fase:</strong> alle informatie verzameld, domein geregistreerd, eerste versie staat klaar voor zijn ogen.</p>
+      <p class="takeaway en"><strong>Goal of this stage:</strong> all information collected, domain registered, first version ready for him to see.</p>
+    </div>
+  </div>
+
+  <!-- Phase 6 -->
+  <div class="journey delivery">
+    <div class="num">6</div>
+    <div class="body">
+      <h4><span class="nl">Goedkeuren én live zetten</span><span class="en">Approve and go live</span> <span class="tag"><span class="nl">Live-gang</span><span class="en">Go-live</span></span></h4>
+      <p class="nl">Hier voorkomen we een klassiek probleem in onze branche: een klant die wel heeft betaald, maar daarna weken niet reageert op de design-versie. Onze oplossing: een <strong>7-daagse stilteklok</strong>. We sturen een goedkeuringsmail met drie knoppen (Akkoord, Wijzigingen aanvragen, Afwijzen). Op dag 3 sturen we een herinnering, op dag 6 nog een én een telefoontje. Op dag 7 zijn er drie uitkomsten: <em>akkoord</em> → site gaat automatisch live · <em>wijzigingen</em> → één herzieningsronde, dan opnieuw 7 dagen klok · <em>geen reactie</em> → we publiceren automatisch (dit staat ook zo in het contract). De live-gang zelf duurt ongeveer 10 minuten en is volledig geautomatiseerd: domein wordt gekoppeld, beveiligingscertificaat geregeld, e-mail aangezet, klant krijgt zijn portal-login.</p>
+      <p class="en">Here we prevent a classic problem in our industry: a client who paid but then doesn't respond to the design version for weeks. Our solution: a <strong>7-day silence clock</strong>. We send an approval email with three buttons (Approve, Request changes, Reject). On day 3 we send a reminder, on day 6 another one plus a phone call. On day 7 there are three outcomes: <em>approved</em> → site goes live automatically · <em>changes</em> → one revision round, then a new 7-day clock · <em>no response</em> → we publish automatically (this is also in the contract). Go-live itself takes about 10 minutes and is fully automated: domain connected, security certificate set up, email turned on, client receives portal login.</p>
+      <p class="takeaway nl"><strong>Doel van deze fase:</strong> de website draait live op zijn eigen domein, hij kan in zijn portal.</p>
+      <p class="takeaway en"><strong>Goal of this stage:</strong> the website runs live on his own domain, he can log into his portal.</p>
+    </div>
+  </div>
+
+  <!-- Phase 7 -->
+  <div class="journey service">
+    <div class="num">7</div>
+    <div class="body">
+      <h4><span class="nl">Onderhouden + klantcontact</span><span class="en">Service + stay in touch</span> <span class="tag"><span class="nl">Twee parallelle sporen</span><span class="en">Two parallel tracks</span></span></h4>
+      <p class="nl">Vanaf live-gang lopen er twee dingen tegelijk. Eén: <strong>service-leveringen</strong> — wat we daadwerkelijk maandelijks produceren afhankelijk van zijn pakket (Essential = hosting + compliance, Professional = + 2 blogposts/maand + reviews automatisering, Enterprise = + maandelijkse strategiecall + rapportages). Twee: <strong>klantcontact</strong> — voor iedere klant, ongeacht pakket, dezelfde menselijke ritmiek: dag 7 (welkomstcall van 10 minuten), dag 30 (e-mail met overzicht), dag 90/180/270 (korte tevredenheidspuls), maand 11 (jaarreview). Daaronder rekent het systeem dagelijks een 'gezondheidsscore' uit op basis van tevredenheid, betalingen, activiteit en publicatietempo. Bij oranje of rood gaat er automatisch een seintje naar de Account Manager om binnen 5 dagen een save-call te doen.</p>
+      <p class="en">From go-live two things run in parallel. One: <strong>service deliverables</strong> — what we actually produce monthly depending on the package (Essential = hosting + compliance, Professional = + 2 blog posts/month + review automation, Enterprise = + monthly strategy call + reports). Two: <strong>client contact</strong> — for every client, regardless of tier, the same human rhythm: day 7 (10-min welcome call), day 30 (email summary), day 90/180/270 (short satisfaction pulse), month 11 (annual review). Underneath, the system calculates a 'health score' daily based on satisfaction, payments, activity, and publishing rate. Amber or red triggers an automatic alert to the Account Manager to do a save-call within 5 days.</p>
+      <p class="takeaway nl"><strong>Doel van deze fase:</strong> elke maand waarde leveren, en weten wanneer een klant onrustig wordt voordat hij wegloopt.</p>
+      <p class="takeaway en"><strong>Goal of this stage:</strong> deliver value every month, and know when a client gets restless before they walk away.</p>
+    </div>
+  </div>
+
+  <!-- Phase 8 -->
+  <div class="journey renewal">
+    <div class="num">8</div>
+    <div class="body">
+      <h4><span class="nl">Verlengen of opzeggen</span><span class="en">Renew or cancel</span> <span class="tag"><span class="nl">Het jaargesprek</span><span class="en">The annual conversation</span></span></h4>
+      <p class="nl">In maand 11 voeren we een jaargesprek van 30 minuten met drie doelen, in volgorde van prioriteit: verlengen, eventueel upgraden naar een hoger pakket, en vragen om één naam voor een aanbeveling. Onze Account Manager krijgt automatisch een voorbereidings-overzicht met de cijfers van het jaar. Wanneer een klant wil opzeggen — wat altijd kan — accepteren we dat netjes. We gunnen ze een 30-daagse uitloopperiode waarin de site live blijft, we exporteren hun content, en we dragen het domein gratis aan ze over (binnen 14 dagen na opzegging). Dat laatste kost ons af en toe een domein, maar het levert ons goodwill in de markt op die zich uitbetaalt. Op dag 30 gaat de site offline, op dag 60 wordt alles definitief gearchiveerd.</p>
+      <p class="en">In month 11 we run a 30-minute annual conversation with three goals, in priority order: renew, possibly upgrade to a higher tier, and ask for one referral name. Our Account Manager gets an automatic prep summary with the year's numbers. When a client wants to cancel — always allowed — we accept gracefully. We give them a 30-day grace period during which the site stays live, we export their content, and we transfer the domain to them free of charge (within 14 days of cancellation). That sometimes costs us a domain but earns goodwill in the market that pays off. On day 30 the site goes offline, on day 60 everything is permanently archived.</p>
+      <p class="takeaway nl"><strong>Doel van deze fase:</strong> verlengen, upgraden, of een respectvol vertrek met behoud van goede naam.</p>
+      <p class="takeaway en"><strong>Goal of this stage:</strong> renew, upgrade, or a respectful exit while keeping our reputation intact.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- ========== GLOSSARY ========== -->
+<section><div class="container">
+  <h2><span class="nl">Begrippenlijst — wat betekenen al die termen?</span><span class="en">Glossary — what do all those terms mean?</span></h2>
+  <p class="nl">Een paar termen die in onze documenten en gesprekken terugkomen. Niet schrikken: je hoeft ze niet uit je hoofd te kennen.</p>
+  <p class="en">A few terms that come up in our documents and conversations. Don't worry: you don't have to memorize them.</p>
+
+  <div class="glossary">
+
+    <div class="item nl">
+      <span class="term">KvK</span>
+      <p class="def">Kamer van Koophandel — de Nederlandse instantie waar elk bedrijf zich moet inschrijven. Hun openbare registratiedata is onze belangrijkste lead-bron.</p>
+    </div>
+    <div class="item en">
+      <span class="term">KvK</span>
+      <p class="def">Kamer van Koophandel — the Dutch Chamber of Commerce where every business must register. Their public registration data is our main lead source.</p>
+    </div>
+
+    <div class="item nl">
+      <span class="term">Lead</span>
+      <p class="def">Een potentiële klant die we hebben gevonden, maar nog niet hebben gesproken. Wordt 'klant' wanneer hij betaalt en tekent.</p>
+    </div>
+    <div class="item en">
+      <span class="term">Lead</span>
+      <p class="def">A potential customer we've found but haven't spoken to yet. Becomes a 'client' when they pay and sign.</p>
+    </div>
+
+    <div class="item nl">
+      <span class="term">Outreach</span>
+      <p class="def">Engelse term voor "het eerste contact zoeken". In ons geval is dat telefonisch — pas wanneer onze jurist groen licht geeft, gaan we ook e-mailen.</p>
+    </div>
+    <div class="item en">
+      <span class="term">Outreach</span>
+      <p class="def">Reaching out to a prospect for the first time. For us that means by phone — we'll add email only after our lawyer signs off on Dutch privacy law.</p>
+    </div>
+
+    <div class="item nl">
+      <span class="term">Demo</span>
+      <p class="def">Een voorvertoonde versie van zijn website. Voor ons specifiek: een complete website die we live, tijdens het telefoongesprek, voor hem genereren — zodat hij kan zien wat hij krijgt vóór hij betaalt.</p>
+    </div>
+    <div class="item en">
+      <span class="term">Demo</span>
+      <p class="def">A preview version of his website. For us specifically: a complete website we generate live during the phone call — so he can see what he gets before he pays.</p>
+    </div>
+
+    <div class="item nl">
+      <span class="term">P95 &lt; 60s</span>
+      <p class="def">Een prestatie-eis: in 95% van de gevallen mag de demo-bouw maximaal 60 seconden duren. Korter is goed, langer is een probleem voor de beller die staat te wachten op de telefoon.</p>
+    </div>
+    <div class="item en">
+      <span class="term">P95 &lt; 60s</span>
+      <p class="def">A performance requirement: in 95% of cases the demo build must take at most 60 seconds. Faster is fine, longer is a problem for the caller waiting on the phone.</p>
+    </div>
+
+    <div class="item nl">
+      <span class="term">SLA</span>
+      <p class="def">Service Level Agreement — een afspraak over hoe snel iets moet gebeuren. Bijvoorbeeld: "we bellen leads binnen 24 uur" is een SLA naar onszelf toe.</p>
+    </div>
+    <div class="item en">
+      <span class="term">SLA</span>
+      <p class="def">Service Level Agreement — a commitment about how fast something must happen. For example: "we call leads within 24 hours" is an SLA we set for ourselves.</p>
+    </div>
+
+    <div class="item nl">
+      <span class="term">Onboarding</span>
+      <p class="def">Het proces waarin we een nieuwe klant 'aan boord' nemen — alle informatie verzamelen die we nodig hebben om zijn website te bouwen. Voor ons: het intake-gesprek plus alles wat daarna komt tot live-gang.</p>
+    </div>
+    <div class="item en">
+      <span class="term">Onboarding</span>
+      <p class="def">The process of bringing a new client 'on board' — gathering all the information we need to build their site. For us: the intake call plus everything that follows up to go-live.</p>
+    </div>
+
+    <div class="item nl">
+      <span class="term">Stilte-is-akkoord</span>
+      <p class="def">Onze contractclausule: als de klant binnen 7 dagen niet reageert op het ontwerp, beschouwen we dat als een akkoord en publiceren we automatisch. Voorkomt dat projecten oneindig stilvallen.</p>
+    </div>
+    <div class="item en">
+      <span class="term">Deemed-approved (silence is approval)</span>
+      <p class="def">Our contract clause: if the client doesn't respond to the design within 7 days, we treat that as approval and publish automatically. Prevents projects from stalling forever.</p>
+    </div>
+
+    <div class="item nl">
+      <span class="term">DNS / cutover</span>
+      <p class="def">DNS is wat een domeinnaam (zoals hovenierbakker.nl) verbindt aan een server. 'Cutover' is het moment waarop we die verbinding omzetten — van de demo-URL naar de echte domeinnaam.</p>
+    </div>
+    <div class="item en">
+      <span class="term">DNS / cutover</span>
+      <p class="def">DNS is what connects a domain name (like gardenerbakker.nl) to a server. 'Cutover' is the moment we switch that connection — from the demo URL to the real domain name.</p>
+    </div>
+
+    <div class="item nl">
+      <span class="term">GBP</span>
+      <p class="def">Google Business Profile — de bedrijfspagina van een onderneming op Google Maps en in zoekresultaten. Voor lokale vakmannen is deze pagina vaak belangrijker dan hun eigen website.</p>
+    </div>
+    <div class="item en">
+      <span class="term">GBP</span>
+      <p class="def">Google Business Profile — a business's listing on Google Maps and in search results. For local tradespeople this page is often more important than their own website.</p>
+    </div>
+
+    <div class="item nl">
+      <span class="term">NPS</span>
+      <p class="def">Net Promoter Score — een korte vraag aan de klant: "Op een schaal van 0 tot 10, zou je ons aanbevelen?" We gebruiken het kwartaal-niveau als gezondheidsmeter.</p>
+    </div>
+    <div class="item en">
+      <span class="term">NPS</span>
+      <p class="def">Net Promoter Score — a short question to the client: "On a scale of 0 to 10, would you recommend us?" We use the quarterly score as a health metric.</p>
+    </div>
+
+    <div class="item nl">
+      <span class="term">MRR</span>
+      <p class="def">Monthly Recurring Revenue — de maandelijks terugkerende omzet uit abonnementen. €49 × 100 klanten = €4.900 MRR. Onze belangrijkste financiële maatstaf.</p>
+    </div>
+    <div class="item en">
+      <span class="term">MRR</span>
+      <p class="def">Monthly Recurring Revenue — recurring monthly revenue from subscriptions. €49 × 100 customers = €4,900 MRR. Our most important financial metric.</p>
+    </div>
+
+    <div class="item nl">
+      <span class="term">Churn</span>
+      <p class="def">Klanten die opzeggen. Lager is beter. We meten het maandelijks: als 100 klanten betalen en 2 zeggen op, hebben we 2% churn.</p>
+    </div>
+    <div class="item en">
+      <span class="term">Churn</span>
+      <p class="def">Customers who cancel. Lower is better. We measure it monthly: if 100 customers pay and 2 cancel, we have 2% churn.</p>
+    </div>
+
+    <div class="item nl">
+      <span class="term">Save-call</span>
+      <p class="def">Een telefoongesprek met een klant die op het punt lijkt te staan op te zeggen, om te begrijpen wat er aan de hand is en — als het kan — het op te lossen.</p>
+    </div>
+    <div class="item en">
+      <span class="term">Save-call</span>
+      <p class="def">A phone call to a client who seems on the verge of cancelling, to understand what's going on and — if possible — fix it.</p>
+    </div>
+
+    <div class="item nl">
+      <span class="term">Health score</span>
+      <p class="def">Onze gezondheidsmeter per klant: een dagelijks berekend cijfer (groen/oranje/rood) op basis van tevredenheid, betalingen, activiteit en publicatietempo. Vertelt ons proactief wie aandacht nodig heeft.</p>
+    </div>
+    <div class="item en">
+      <span class="term">Health score</span>
+      <p class="def">Our per-client health metric: a daily-computed score (green/amber/red) based on satisfaction, payments, activity, and publishing rate. Proactively tells us who needs attention.</p>
+    </div>
+
+    <div class="item nl">
+      <span class="term">Pakket / tier</span>
+      <p class="def">Onze drie abonnementsvormen: Essential (€49/mnd), Professional (€149/mnd), Enterprise (€299/mnd). Hoe hoger het pakket, hoe meer we maandelijks leveren.</p>
+    </div>
+    <div class="item en">
+      <span class="term">Tier / package</span>
+      <p class="def">Our three subscription levels: Essential (€49/mo), Professional (€149/mo), Enterprise (€299/mo). The higher the tier, the more we deliver monthly.</p>
+    </div>
+
+    <div class="item nl">
+      <span class="term">Setup-fee</span>
+      <p class="def">Het eenmalige bedrag dat een klant betaalt om te starten (€249, €499 of €999 afhankelijk van pakket). Dekt de bouw, het intake-gesprek, en de eerste maand werk.</p>
+    </div>
+    <div class="item en">
+      <span class="term">Setup fee</span>
+      <p class="def">The one-time amount a client pays to get started (€249, €499 or €999 depending on tier). Covers the build, the intake call, and the first month of work.</p>
+    </div>
+
+    <div class="item nl">
+      <span class="term">Referral</span>
+      <p class="def">Een aanbeveling. Als een bestaande klant of partner (bijvoorbeeld een accountant) iemand naar ons doorstuurt en die wordt klant, dan betalen we de aanbrenger €75 cash of €100 in tegoed.</p>
+    </div>
+    <div class="item en">
+      <span class="term">Referral</span>
+      <p class="def">A recommendation. If an existing client or partner (e.g. an accountant) sends someone our way and that person becomes a client, we pay the referrer €75 cash or €100 in account credit.</p>
+    </div>
+
+  </div>
+</div></section>
+
+<!-- ========== NAMES ========== -->
+<section><div class="container">
+  <h2><span class="nl">Bedrijfsnamen — kandidaten</span><span class="en">Business names — candidates</span></h2>
+  <p class="nl">"Website Factory" werkt als werknaam, maar is té letterlijk en blokkeert toekomstige pivots. Hieronder een geselecteerd lijstje kandidaten dat we hebben verkend, gerangschikt naar bruikbaarheid. We zoeken een naam die: (a) niet "website" zegt, (b) overleeft als we ooit pivotten naar advertenties / GEO / CRM / iets anders, (c) uitspreekbaar is in zowel Nederlands als Engels, (d) waarschijnlijk een verkrijgbaar domein heeft (.nl, .com of .ai).</p>
+  <p class="en">"Website Factory" works as a working name but is too literal and blocks future pivots. Below is a curated shortlist of candidates we've explored, ranked by usability. We're looking for a name that: (a) doesn't say "website", (b) survives if we ever pivot to ads / GEO / CRM / something else, (c) is pronounceable in both Dutch and English, (d) probably has an obtainable domain (.nl, .com, or .ai).</p>
+
+  <h3><span class="nl">Top 5 — sterkste kandidaten</span><span class="en">Top 5 — strongest candidates</span></h3>
+
+  <table class="name-table">
+    <thead><tr>
+      <th><span class="nl">Naam</span><span class="en">Name</span></th>
+      <th><span class="nl">Categorie</span><span class="en">Category</span></th>
+      <th><span class="nl">Waarom</span><span class="en">Why</span></th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="name">Praesto</td>
+        <td class="cat"><span class="nl">Latijn</span><span class="en">Latin</span></td>
+        <td class="why">
+          <span class="nl">Latijn voor "klaar, beschikbaar, bij de hand" — beschrijft precies wat we doen: het is al af voordat de klant erom vraagt. Pivot-bestendig (kan over alles gaan), B2B-geloofwaardig, .ai of .com waarschijnlijk verkrijgbaar.</span>
+          <span class="en">Latin for "ready, available, at hand" — describes exactly what we do: it's already done before the customer asks. Pivot-proof (can be about anything), B2B-credible, .ai or .com likely obtainable.</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="name">Aanleiding</td>
+        <td class="cat"><span class="nl">Nederlands</span><span class="en">Dutch</span></td>
+        <td class="why">
+          <span class="nl">Nederlandse oorsprong, sterke betekenis: iedere lead die binnenkomt is letterlijk een "aanleiding" voor ons. Onfindbaar voor concurrenten op Google, eigenaar van een NL-merkbeleving, .nl vrijwel zeker beschikbaar. Wel: ondoorzichtig voor internationale uitbreiding.</span>
+          <span class="en">Dutch origin, strong meaning: every incoming lead is literally an "aanleiding" (occasion / cause) for us. Effectively invisible to competitors on Google, owner of a Dutch brand feel, .nl almost certainly available. Caveat: opaque for international expansion.</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="name">Vantling</td>
+        <td class="cat"><span class="nl">Verzonnen</span><span class="en">Invented</span></td>
+        <td class="why">
+          <span class="nl">Samenvoeging van "vantage" (voordeel) + "-ling" (verkleinwoord, iets nieuws/kleins). Past bij ons werk: kleine nieuwe bedrijven krijgen een voordeel. Verzonnen woord = .com bijna zeker vrij, modern startup-gevoel.</span>
+          <span class="en">Mash-up of "vantage" (advantage) + "-ling" (diminutive — something small/new). Fits our work: small new businesses given an advantage. Invented word = .com almost certainly free, modern startup feel.</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="name">Reede</td>
+        <td class="cat"><span class="nl">Nederlands (oud)</span><span class="en">Dutch (old)</span></td>
+        <td class="why">
+          <span class="nl">Oud-Nederlands voor de ankerplaats waar schepen wachten om gelost te worden — een prachtige metafoor voor leads die wachten om bediend te worden. Uitspreekbaar in beide talen ("ree-deh"), .nl en .com hoogstwaarschijnlijk vrij, ambigu genoeg om te pivotten.</span>
+          <span class="en">Old Dutch for the harbor where ships wait to be unloaded — a beautiful metaphor for leads waiting to be served. Pronounceable in both languages ("ray-deh"), .nl and .com very likely free, ambiguous enough to pivot.</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="name">Loods</td>
+        <td class="cat"><span class="nl">Nederlands</span><span class="en">Dutch</span></td>
+        <td class="why">
+          <span class="nl">Dubbele betekenis in het Nederlands: "loods" = werkplaats/opslag (waar wordt gebouwd) én "loods" = iemand die schepen veilig de haven in begeleidt. Beide passen perfect bij ons. Klinkt sterk en kort, makkelijk te onthouden.</span>
+          <span class="en">Double meaning in Dutch: "loods" = warehouse/workshop (where things are built) AND "loods" = pilot, someone who guides ships safely into harbor. Both fit perfectly. Sounds strong and short, easy to remember.</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3><span class="nl">Verdere overwegingen — ambiguer of meer experimenteel</span><span class="en">Also considered — more ambiguous or more experimental</span></h3>
+
+  <table class="name-table">
+    <thead><tr>
+      <th><span class="nl">Naam</span><span class="en">Name</span></th>
+      <th><span class="nl">Categorie</span><span class="en">Category</span></th>
+      <th><span class="nl">Waarom</span><span class="en">Why</span></th>
+    </tr></thead>
+    <tbody>
+      <tr>
+        <td class="name">Foregone</td>
+        <td class="cat"><span class="nl">Engels</span><span class="en">English</span></td>
+        <td class="why">
+          <span class="nl">"Foregone conclusion" = uitgemaakte zaak. Wij hebben de site al gebouwd, de klant hoeft alleen nog ja te zeggen. Krachtige Engelstalige merkwaarde, klinkt iets te poëtisch voor sommigen.</span>
+          <span class="en">"Foregone conclusion" = a settled matter. We already built the site, the client just has to say yes. Strong English brand value, sounds slightly too poetic for some tastes.</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="name">Onset</td>
+        <td class="cat"><span class="nl">Engels</span><span class="en">English</span></td>
+        <td class="why">
+          <span class="nl">"Het begin van iets" — wij vangen het moment waarop een nieuw bedrijf start. Modern, cleaner sound. Probleem: .com is vermoedelijk weg, .ai of .co als alternatief.</span>
+          <span class="en">"The beginning of something" — we catch the moment a new business starts. Modern, clean sound. Issue: .com is likely taken, .ai or .co as alternatives.</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="name">Liminal</td>
+        <td class="cat"><span class="nl">Engels (literair)</span><span class="en">English (literary)</span></td>
+        <td class="why">
+          <span class="nl">"De drempel tussen twee werelden". Wij brengen de vakman over de drempel van offline naar online. Bijzonder, intelligent, pivot-bestendig — werkt voor elk product dat een drempel-overgang faciliteert.</span>
+          <span class="en">"The threshold between two worlds". We carry the tradesperson across the threshold from offline to online. Distinctive, intelligent, pivot-proof — works for any product that facilitates a threshold-crossing.</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="name">Steiger</td>
+        <td class="cat"><span class="nl">Nederlands</span><span class="en">Dutch</span></td>
+        <td class="why">
+          <span class="nl">Steiger = bouwsteiger (vakman-vertrouwd) én aanlegplek voor schepen. Mooie dubbele betekenis, sterk Nederlands woord, suggereert "tijdelijk hulpmiddel om iets op te bouwen".</span>
+          <span class="en">"Steiger" = scaffolding (familiar to tradespeople) AND a pier where ships dock. Nice double meaning, strong Dutch word, suggests "temporary support to build something up".</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="name">Drempel</td>
+        <td class="cat"><span class="nl">Nederlands</span><span class="en">Dutch</span></td>
+        <td class="why">
+          <span class="nl">"Drempel" = threshold. Wij helpen de klant over de drempel naar 'online aanwezig zijn'. Eenvoudig Nederlands woord, sterk in metafoor, .nl vrijwel zeker vrij.</span>
+          <span class="en">"Drempel" = threshold. We help the client cross the threshold into 'being online'. Simple Dutch word, strong metaphor, .nl almost certainly free.</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="name">Praefab</td>
+        <td class="cat"><span class="nl">Verzonnen</span><span class="en">Invented</span></td>
+        <td class="why">
+          <span class="nl">"Praesto" + "fabricate" — we hebben dit voor je geprefabriceerd. Trades-vriendelijke ondertoon (prefab = bouwwereld), modern uitziend, .com waarschijnlijk vrij.</span>
+          <span class="en">"Praesto" + "fabricate" — we've prefabricated this for you. Trades-friendly undertone (prefab = construction world), modern look, .com likely free.</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="name">Bureau Vier</td>
+        <td class="cat"><span class="nl">Merkhuis</span><span class="en">Brand house</span></td>
+        <td class="why">
+          <span class="nl">"Bureau Vier" — klinkt als een serieus Nederlands ontwerp/strategiebureau. Zegt niets over wat we doen → maximaal pivot-bestendig. "Vier" verwijst subtiel naar de vier partners. Werkt goed in NL, minder catchy in Engels.</span>
+          <span class="en">"Bureau Vier" (Office Four) — sounds like a serious Dutch design/strategy agency. Says nothing about what we do → maximally pivot-proof. "Vier" subtly references the four partners. Works well in NL, less catchy in English.</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="name">Werkbank</td>
+        <td class="cat"><span class="nl">Nederlands</span><span class="en">Dutch</span></td>
+        <td class="why">
+          <span class="nl">Letterlijk "werkbank" — de plek waar een vakman werk doet. Sterk Nederlands woord, ambachtelijk gevoel, lokt vakmannen aan zonder hen te claimen. Mogelijk te concreet om te pivotten.</span>
+          <span class="en">Literally "workbench" — where a tradesperson does their work. Strong Dutch word, craft feeling, draws tradespeople in without claiming them. Might be too concrete to pivot from.</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="name">Numa</td>
+        <td class="cat"><span class="nl">Verzonnen</span><span class="en">Invented</span></td>
+        <td class="why">
+          <span class="nl">Kort, klinkt Latijns/Grieks, eenvoudig uitspreekbaar in elke taal. Geen bestaande betekenis = blanco canvas voor het merk. Risico: te leeg, betekent niets specifieks.</span>
+          <span class="en">Short, Latin/Greek-sounding, easy to pronounce in any language. No existing meaning = blank canvas for the brand. Risk: too empty, means nothing specific.</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="name">Vroeg</td>
+        <td class="cat"><span class="nl">Nederlands</span><span class="en">Dutch</span></td>
+        <td class="why">
+          <span class="nl">"Vroeg" = early. Onze hele propositie samengevat: we zijn er eerder dan de concurrentie. Twee letters, ongebruikelijk, makkelijk te onthouden. Werkt minder goed in Engels.</span>
+          <span class="en">"Vroeg" = early. Our whole proposition in one word: we're there before the competition. Five letters, unusual, easy to remember. Works less well in English.</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3><span class="nl">Aanbeveling om over te beslissen</span><span class="en">Recommendation to decide on</span></h3>
+  <p class="nl">Mijn voorkeur als we dit moest morgen launchen: <strong>Praesto</strong> (internationale ambitie, professionele uitstraling, pivot-bestendig) of <strong>Reede</strong> (Nederlandse roots, prachtige metafoor, sterk in eigen markt). Voor verdere validatie: domein-beschikbaarheid checken (.nl, .com, .ai), social handles checken op Instagram/LinkedIn/X, en een korte trademark-search bij het Benelux Merkenbureau.</p>
+  <p class="en">My preference if we had to launch tomorrow: <strong>Praesto</strong> (international ambition, professional feel, pivot-proof) or <strong>Reede</strong> (Dutch roots, beautiful metaphor, strong in home market). For further validation: check domain availability (.nl, .com, .ai), check social handles on Instagram/LinkedIn/X, and a brief trademark search at the Benelux Office for Intellectual Property.</p>
+</div></section>
+
+<footer>
+  <div class="container">
+    <span class="nl">
+      <a href="detailed.html"><span class="nl">→ Uitgebreide versie</span><span class="en">→ Detailed version</span></a> ·
+      <a href="https://github.com/Automated-Website-Factory/customer-journey">→ Markdown-playbook</a>
+    </span>
+    <span class="en">
+      <a href="detailed.html">→ Detailed version</a> ·
+      <a href="https://github.com/Automated-Website-Factory/customer-journey">→ Markdown playbook</a>
+    </span>
+    <span>Website Factory · 5-5-2026</span>
+  </div>
+</footer>
+
+<script>
+  function setLang(lang) {
+    document.body.setAttribute('lang-mode', lang);
+    document.getElementById('btn-nl').classList.toggle('active', lang === 'nl');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.documentElement.setAttribute('lang', lang);
+  }
+  mermaid.initialize({
+    startOnLoad: true,
+    theme: 'dark',
+    themeVariables: {
+      fontFamily: 'ui-sans-serif, system-ui, sans-serif',
+      fontSize: '14px',
+      darkMode: true,
+      background: '#12151c',
+      primaryColor: '#1d2b4f',
+      primaryTextColor: '#dbe7ff',
+      primaryBorderColor: '#4a86ff',
+      lineColor: '#525a6d'
+    },
+    flowchart: { curve: 'basis', padding: 20, useMaxWidth: true }
+  });
+</script>
+
+</body>
+</html>
